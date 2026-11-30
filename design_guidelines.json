@@ -1,0 +1,205 @@
+{
+  "project_name": "netran",
+  "domain": "netran.in",
+  "founder": "Meet",
+  "location": "Mumbai, India",
+  "tagline": "Building AI products from India.",
+  "brand_voice": {
+    "tone": "Confident, warm, plain-spoken, playful, curious, fast-moving, honest, bold without arrogance",
+    "key_phrases": [
+      "We build things people keep.",
+      "From idea to shipped, fast.",
+      "Straight answers, fast replies, no surprises.",
+      "Building AI products from India."
+    ],
+    "two_arms": {
+      "products": "Our products (apps, SaaS, games, experimental models)",
+      "services": "Work with us (client tech engineering, AI architecture, high-craft design)"
+    }
+  },
+  "color_palette": {
+    "theme": "Dark mode hero experience with polished light mode toggle",
+    "ink": "#0B0F14",
+    "dark_base": "#0E1220",
+    "electric_indigo": "#2501FD",
+    "periwinkle": "#7870FF",
+    "pure_white": "#FFFFFF",
+    "glow_indigo": "rgba(37, 1, 253, 0.35)",
+    "glow_periwinkle": "rgba(120, 112, 255, 0.28)",
+    "neutrals": {
+      "dark_surface": "#131927",
+      "dark_card": "#161D2E",
+      "dark_border": "rgba(120, 112, 255, 0.18)",
+      "dark_muted_text": "#94A3B8",
+      "light_base": "#F8FAFC",
+      "light_surface": "#FFFFFF",
+      "light_card": "#F1F5F9",
+      "light_border": "rgba(37, 1, 253, 0.15)",
+      "light_muted_text": "#475569"
+    },
+    "rules": {
+      "electric_indigo_usage": "Used on light mode accents, CTAs, and sharp borders",
+      "periwinkle_usage": "Used on dark mode accents, hero glows, badge borders, and trail lines",
+      "no_transparent_surfaces": "Dropdowns, mega menus, sticky headers, and modal overlays must have solid/backdrop-blur-xl surfaces with min opacity bg-black/80 or bg-white/90"
+    }
+  },
+  "typography": {
+    "headline_font": "Plus Jakarta Sans, Clash Display, Syne, sans-serif",
+    "body_font": "Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif",
+    "mono_font": "JetBrains Mono, Menlo, Courier, monospace",
+    "rules": [
+      "H1 ceiling max clamp(2.5rem, 5.5vw, 3.75rem) (never exceed text-6xl)",
+      "H2 section headings clamp(1.85rem, 3.8vw, 2.5rem)",
+      "Monospace strictly for badges, live coordinates (18.9220° N, 72.8347° E Mumbai), version numbers, timecodes, metrics, and command palette keys",
+      "Wordmark is strictly lowercase heavy rounded: 'netran' with angular shard N icon",
+      "Tight letter spacing on big headers (tracking-tight to tracking-tighter)"
+    ]
+  },
+  "signature_concept": {
+    "name": "THE JOURNEY (Trail / River Run)",
+    "motif": "Angular shards of the 'N' logo (with top-right & bottom-left parallelogram accent blades)",
+    "trail_line": "Fixed or sticky subtle progress line along the right or left edge showing trail waypoints (Origin -> Products -> Work with Us -> Tech Engine -> Mumbai Studio -> Summit / Get in Touch)",
+    "metaphors": "Subtle river momentum, rapids, trail markers, waypoints, summits. Strictly zero clip-art, zero stock hiking photos.",
+    "threejs_hero_shard": "Interactive WebGL Canvas in Hero (pure Three.js via Canvas component) featuring an angular shard N cluster that responds to cursor rotation, magnetic tilt, wireframe-to-solid shard assembly, and explodes slightly on scroll."
+  },
+  "motion_and_interactions": {
+    "preloader": "Shards assembling into 'netran' N with smooth 0-100% counter before unlocking the canvas",
+    "lenis_scrolling": "Smooth inertial scroll momentum feel",
+    "custom_cursor": "Adaptive magnetic cursor ring/blob with contextual state pills ('DRAG', 'VIEW', 'LAUNCH', 'PLAY')",
+    "command_palette": "Cmd+K / Ctrl+K modal for rapid navigation across Products, Services, Playground, Case Studies, and Contact",
+    "text_scramble": "Character scrambler on nav links and CTA buttons on hover",
+    "spotlight_cards": "Bento cards with cursor-following spotlight border glow"
+  },
+  "curated_image_assets": {
+    "mumbai_city_presence": {
+      "bandra_worli_sea_link_sunset": "https://images.unsplash.com/photo-1776964176666-b44e86f5f45c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwxfHxtdW1iYWklMjBhcmNoaXRlY3R1cmUlMjBtb2Rlcm4lMjBtaW5pbWFsfGVufDB8fHx8MTc5NTYyNDM3OXww&ixlib=rb-4.1.0&q=85",
+      "mumbai_minimal_architecture": "https://images.unsplash.com/photo-1612860173150-1b469df784cc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwzfHxtdW1iYWklMjBhcmNoaXRlY3R1cmUlMjBtb2Rlcm4lMjBtaW5pbWFsfGVufDB8fHx8MTc5NTYyNDM3OXww&ixlib=rb-4.1.0&q=85",
+      "description": "Used in About Studio Meet & Mumbai section with subtle duo-tone treatment and dark overlay (max bg-black/40)"
+    },
+    "founder_presence": {
+      "meet_builder_portrait": "https://images.pexels.com/photos/19747906/pexels-photo-19747906.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "meet_hacking_night": "https://images.unsplash.com/photo-1633933714442-a68def2d5849?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwyfHx5b3VuZyUyMHRlY2glMjBmb3VuZGVyJTIwcG9ydHJhaXQlMjB3b3JraW5nJTIwc3R1ZGlvfGVufDB8fHx8MTc5NTYyNDM3OXww&ixlib=rb-4.1.0&q=85",
+      "description": "Authentic founder visual for 'Meet the builder' note and studio credentials"
+    },
+    "abstract_shards_and_3d": {
+      "crystal_prism_geometry": "https://images.unsplash.com/photo-1617396900799-f4ec2b43c7ae?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwxfHxtaW5pbWFsJTIwYWJzdHJhY3QlMjBnZW9tZXRyaWMlMjB0ZWNoJTIwc2hhcmQlMjAzZCUyMHJlbmRlcnxlbnwwfHx8fDE3OTU2MjQzNzl8MA&ixlib=rb-4.1.0&q=85",
+      "geometric_shards_digital": "https://images.unsplash.com/photo-1671869203911-cdaab14b9811?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwyfHxtaW5pbWFsJTIwYWJzdHJhY3QlMjBnZW9tZXRyaWMlMjB0ZWNoJTIwc2hhcmQlMjAzZCUyMHJlbmRlcnxlbnwwfHx8fDE3OTU2MjQzNzl8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Used as background textural elements and card backdrops behind UI mockups"
+    }
+  },
+  "key_sections_and_components": {
+    "header": {
+      "component": "src/components/Navbar.js",
+      "features": [
+        "Faithful recreation of 'netran' wordmark with dual-blade shard icon",
+        "Nav links: Products, Services, Work, About, Playground, Contact",
+        "Cmd+K shortcut badge triggering Command Palette",
+        "Dark / Light theme toggle",
+        "Primary CTA button: 'Start a Project' / 'Get in Touch'"
+      ]
+    },
+    "hero": {
+      "component": "src/components/Hero.js",
+      "features": [
+        "Interactive Three.js shard N (fallback gracefully to SVG motion shards if WebGL is unavailable)",
+        "Split text line-mask reveal headline: 'Building AI products from India.'",
+        "Subhead: 'We build things people keep. From zero to shipped, fast.'",
+        "Dual quick CTAs: 'Explore Products' & 'Work With Netran'",
+        "Live status badge: '● Available for select Q3/Q4 builds — Mumbai, IST'",
+        "River run scroll indicator"
+      ]
+    },
+    "trail_tracker": {
+      "component": "src/components/TrailTracker.js",
+      "features": [
+        "Vertical line along the right viewport edge with waypoint markers",
+        "Dynamic progress fill and clickable waypoints to jump to sections"
+      ]
+    },
+    "products_arm": {
+      "component": "src/components/ProductsShowcase.js",
+      "arm": "Our products",
+      "features": [
+        "Horizontal scrolling or interactive carousel with 4 flagship products:",
+        "1. KRAKEN AI (Autonomous multimodal workflow agent for engineering teams)",
+        "2. DRIFTVOX (Real-time edge voice synthesis with zero latency for gaming & apps)",
+        "3. RUNWAY.GL (WebGL micro-game engine for next-gen interactive ads)",
+        "4. PRISM OS (Local-first personal AI intelligence and second brain)",
+        "Each product card includes: Shard pill, live demo / preview trigger, tech specs, github/live link, user counter"
+      ]
+    },
+    "services_arm": {
+      "component": "src/components/ServicesBento.js",
+      "arm": "Work with us",
+      "features": [
+        "Bento grid with asymmetric spans (Tetris layout mode A):",
+        "- AI Product Architecture (LLM fine-tuning, RAG, agentic tools)",
+        "- Fullstack Next/React + Python Systems (High-scale, ultra-low latency)",
+        "- High-Craft Creative Engineering (Three.js, WebGL, award-level motion)",
+        "- Mobile & Desktop Native Apps",
+        "Transparent pricing tiers or sprint models ('2-Week Rapid MVP', 'Deep Tech Core', 'Advisory')"
+      ]
+    },
+    "playground_showpiece": {
+      "component": "src/components/Playground.js",
+      "features": [
+        "Interactive tabbed playground:",
+        "Tab 1: 'Shard Blaster' mini-game (canvas-based quick kinetic shard deflector game with score tracker)",
+        "Tab 2: 'Live Prompt Matrix' (interactive client-side AI prompt generator & shard visualizer)",
+        "Tab 3: 'Voice Tone Synthesizer' visual soundwave reactive to mouse"
+      ]
+    },
+    "founder_and_location": {
+      "component": "src/components/FounderNote.js",
+      "features": [
+        "Founder note from Meet ('Meet means friend in Hindi — friendly, fast, obsessed with shipping')",
+        "Live Mumbai time ticker (IST, GMT+5:30) with local weather and coordinates",
+        "Student builder ethos: unburdened by legacy agency bloat, moving 10x faster with AI tools"
+      ]
+    },
+    "interactive_quote_calculator": {
+      "component": "src/components/ProjectQuoteModal.js / src/components/ContactForm.js",
+      "features": [
+        "Multi-step project inquiry builder with validation and price estimator",
+        "Select arm: 'Client Build' vs 'Product Partnership' vs 'Chat with Meet'",
+        "Live toast feedback via sonner"
+      ]
+    },
+    "command_palette": {
+      "component": "src/components/CommandPalette.js",
+      "features": [
+        "Searchable fast dialog using cmdk",
+        "Keyboard navigable with arrow keys and Enter"
+      ]
+    },
+    "footer": {
+      "component": "src/components/Footer.js",
+      "features": [
+        "Massive outline 'netran' kinetic footer mark",
+        "Newsletter signup ('The Mumbai Dispatch: Building AI from India')",
+        "Timezones, PGP key, GitHub, Twitter @netranai, domain netran.in",
+        "Clean copyright and easter egg"
+      ]
+    }
+  },
+  "testing_attributes": {
+    "rule": "Every button, link, interactive card, modal trigger, input, and theme toggle MUST have a unique data-testid in kebab-case.",
+    "examples": [
+      "data-testid=\"nav-logo-link\"",
+      "data-testid=\"nav-theme-toggle\"",
+      "data-testid=\"nav-cmd-k-trigger\"",
+      "data-testid=\"hero-explore-products-btn\"",
+      "data-testid=\"hero-work-with-us-btn\"",
+      "data-testid=\"product-card-kraken-ai\"",
+      "data-testid=\"playground-tab-mini-game\"",
+      "data-testid=\"contact-form-submit-btn\""
+    ]
+  },
+  "technical_stack_notes": {
+    "react_version": "React 19 with JavaScript (.js / .jsx)",
+    "threejs": "Use lightweight Three.js direct canvas or vanilla WebGL with requestAnimationFrame and cleanup",
+    "animation": "Framer Motion for smooth spring animations, staggered shard reveals, layout transitions",
+    "toast": "Sonner for modern notifications",
+    "icons": "Lucide React"
+  }
+}
