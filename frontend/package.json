@@ -49,7 +49,7 @@
   },
   "scripts": {
     "start": "craco start",
-    "build": "craco build",
+    "build": "craco build && node scripts/prerender-routes.mjs && node scripts/generate-sitemap.mjs",
     "test": "craco test"
   },
   "browserslist": {

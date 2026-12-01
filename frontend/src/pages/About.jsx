@@ -84,7 +84,7 @@ const About = () => (
             <div className="card-surface p-6" data-testid="about-photo-area">
               <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-xl border border-border bg-gradient-to-br from-raised to-deep p-6 text-center">
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-peri/30 bg-peri/10">
-                  <img src={SITE.assets.iconN} alt="Netran" className="h-9 w-9 object-contain" />
+                  <img src={SITE.assets.iconN} alt="Netran Studio icon" width={36} height={36} loading="lazy" decoding="async" className="h-9 w-9 object-contain" />
                 </div>
                 <h4 className="mt-4 font-display text-xl font-bold">Meet Patel</h4>
                 <p className="label-mono mt-1 text-[10px] text-peri">Founder &amp; Full-Stack Developer</p>

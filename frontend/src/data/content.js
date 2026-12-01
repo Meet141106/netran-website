@@ -2,9 +2,11 @@ export const SITE = {
   name: "netran",
   tagline: "Building AI products from India.",
   email: "contact@netran.in",
-  handle: "@netran",
+  phone: "+91 8369201414",
+  telHref: "tel:+918369201414",
+  handle: "@netran.ai",
   domain: "netran.in",
-  location: "Mumbai, India",
+  location: "Mumbai, Maharashtra, India",
   coords: "18.9220° N, 72.8347° E",
   assets: {
     wordmark: "/assets/netran-wordmark.webp",
@@ -12,6 +14,8 @@ export const SITE = {
     appIcon: "/assets/netran-app-icon.png",
   },
   socials: [
+    { label: "Instagram", href: "https://www.instagram.com/netran.ai/", icon: "instagram" },
+    { label: "X", href: "https://x.com/netranai", icon: "twitter" },
     { label: "GitHub", href: "https://github.com/Meet141106", icon: "github" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/meetpatel14/", icon: "linkedin" },
   ],
