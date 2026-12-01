@@ -18,7 +18,7 @@ export class AdminAuthError extends Error {
   }
 }
 
-async function adminRequest(method, path, token, { params, data, responseType } = {}) {
+async function adminRequest(method, path, token, { params, data, responseType, timeout = 30000 } = {}) {
   if (!token) throw new AdminAuthError("Not authenticated");
   try {
     const res = await axios({
@@ -27,7 +27,7 @@ async function adminRequest(method, path, token, { params, data, responseType } 
       params,
       data,
       responseType,
-      timeout: 30000,
+      timeout,
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -65,7 +65,7 @@ export const fetchAdminSubscribers = (token, { status, q, limit = 200 } = {}) =>
   });
 
 export const sendAdminCampaign = (token, payload) =>
-  adminRequest("post", "/admin/newsletter/send", token, { data: payload });
+  adminRequest("post", "/admin/newsletter/send", token, { data: payload, timeout: 180000 });
 
 export async function downloadAdminCsv(token, path, filename) {
   const blob = await adminRequest("get", path, token, { responseType: "blob" });

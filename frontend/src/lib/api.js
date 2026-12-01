@@ -2,7 +2,7 @@ import axios from "axios";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
-export const api = axios.create({ baseURL: API, timeout: 20000 });
+export const api = axios.create({ baseURL: API, timeout: 75000 });
 
 export const postContact = (payload) => api.post("/contact", payload).then((r) => r.data);
 export const postWaitlist = (payload) => api.post("/waitlist", payload).then((r) => r.data);
