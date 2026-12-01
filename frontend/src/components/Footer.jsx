@@ -142,8 +142,9 @@ const Footer = () => {
         </Reveal>
 
         <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <span data-testid="footer-legal">Netran, operated by Meet Patel, Mumbai. All rights reserved.</span>
+          <span data-testid="footer-legal">Netran Studio, operated by Meet Patel, Mumbai, India.</span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a href={SITE.telHref} className="transition-colors hover:text-peri">{SITE.phone}</a>
             <EmailActions compact showIcon={false} testIdPrefix="footer-email" />
             <Link to="/privacy" className="transition-colors hover:text-peri">Privacy</Link>
             <Link to="/terms" className="transition-colors hover:text-peri">Terms</Link>

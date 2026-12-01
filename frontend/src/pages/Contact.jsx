@@ -157,8 +157,14 @@ const Contact = () => {
                 </div>
               </div>
             ))}
-            <div className="pt-2" data-testid="contact-direct-email">
+            <div className="pt-2 space-y-2" data-testid="contact-direct-email">
               <EmailActions prefix="prefer email?" testIdPrefix="contact-direct" />
+              <p className="text-xs text-muted-foreground">
+                Phone / WhatsApp:{" "}
+                <a href={SITE.telHref} className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-peri hover:decoration-peri">
+                  {SITE.phone}
+                </a>
+              </p>
             </div>
           </div>
         </div>

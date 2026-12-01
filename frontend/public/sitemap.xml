@@ -73,6 +73,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://netran.in/services/ai-workflow-automation</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://netran.in/services/custom-software-development</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -91,7 +97,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://netran.in/services/product-design</loc>
+    <loc>https://netran.in/services/mvp-development</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>

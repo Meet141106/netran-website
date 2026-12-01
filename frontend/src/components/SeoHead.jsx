@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 const SITE_URL = "https://netran.in";
-const DEFAULT_IMAGE = `${SITE_URL}/assets/netran-app-icon.png`;
+const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
 
 function upsertMeta(attrName, attrValue, content) {
   if (!content) return;
@@ -48,7 +48,7 @@ const SeoHead = ({
     upsertMeta("property", "og:url", canonicalUrl);
     upsertMeta("property", "og:type", type);
     upsertMeta("property", "og:image", image);
-    upsertMeta("property", "og:site_name", "Netran");
+    upsertMeta("property", "og:site_name", "Netran Studio");
 
     upsertMeta("name", "twitter:card", "summary_large_image");
     upsertMeta("name", "twitter:title", title);

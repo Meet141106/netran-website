@@ -36,26 +36,40 @@ const ROUTES = [
     description:
       "Custom software, React & Next.js web apps, Flutter mobile apps, SaaS platforms, and AI automation engineered in Mumbai, India.",
     h1: "A tech partner for everything — Web, Mobile, SaaS & AI.",
-    lead: "Fourteen engineering and design capabilities under one roof, led by core offerings in AI product development, custom software, web apps, mobile apps, and product design.",
+    lead: "Engineering capabilities under one roof, led by six core offerings in AI product development, AI workflow automation, custom software, web apps, mobile apps, and startup MVPs.",
     bullets: [
       "AI Product Development (/services/ai-product-development)",
+      "AI Workflow Automation (/services/ai-workflow-automation)",
       "Custom Software Development (/services/custom-software-development)",
-      "Web Development (/services/web-development)",
+      "Web App Development (/services/web-development)",
       "Mobile App Development (/services/mobile-app-development)",
-      "Product Design UI/UX (/services/product-design)",
+      "Startup MVP Development (/services/mvp-development)",
     ],
   },
   {
     path: "/services/ai-product-development",
-    title: "AI Product Development Services in India — Netran Studio",
+    title: "AI Product Development Company in India — Netran Studio",
     description:
-      "Production LLM workflows, AI agents, RAG pipelines, and intelligent automation built in Mumbai, India for startups and teams worldwide.",
+      "Production LLM products, RAG pipelines, and custom AI applications engineered in Mumbai, India for startups and teams worldwide.",
     h1: "AI products built for real users.",
-    lead: "From scoped LLM assistants to automated document and support workflows, Netran Studio engineers reliable AI features with guardrails, latency tuning, and predictable API costs.",
+    lead: "From scoped LLM assistants to full-stack AI applications, Netran Studio engineers reliable AI products with structured outputs, guardrails, latency tuning, and predictable API costs.",
     bullets: [
-      "Working AI feature or multi-step agent pipeline (2–6 weeks)",
-      "Prompt engineering, structured outputs, and safety guardrails",
-      "Tech stack: Python, FastAPI, OpenAI, Gemini API, LangChain, React",
+      "Working AI application or multi-step LLM feature (2–6 weeks)",
+      "RAG retrieval, prompt engineering, and safety guardrails",
+      "Proof: CareerVerse (/products/careerverse) & Communica (/products/communica)",
+    ],
+  },
+  {
+    path: "/services/ai-workflow-automation",
+    title: "AI Workflow & Business Automation Agency — Netran Studio",
+    description:
+      "Automate repetitive lead routing, email triage, document parsing, and internal operations with reliable AI agents and webhook pipelines.",
+    h1: "Automate the work slowing teams down.",
+    lead: "We connect your CRM, email, spreadsheets, and databases with deterministic Python APIs and AI extraction so manual operations run automatically.",
+    bullets: [
+      "End-to-end automated workflow & webhook orchestration (2–5 weeks)",
+      "Idempotent retries, rate-limit pacing, and failure alerts",
+      "Proof: Operations CRM (/products/operations-crm) & Communica (/products/communica)",
     ],
   },
   {
@@ -68,7 +82,7 @@ const ROUTES = [
     bullets: [
       "Full-stack application & relational/document schema design (6–14 weeks)",
       "Role-based authentication, audit logs, and admin dashboards",
-      "Tech stack: React, Next.js, FastAPI, Node.js, PostgreSQL, MongoDB",
+      "Proof: Operations CRM (/products/operations-crm) & CareerVerse (/products/careerverse)",
     ],
   },
   {
@@ -81,7 +95,7 @@ const ROUTES = [
     bullets: [
       "Responsive React or Next.js frontend architecture (3–8 weeks)",
       "Technical SEO metadata, structured data, and sitemap setup",
-      "Core Web Vitals optimization (LCP, CLS, INP)",
+      "Proof: Shardfall (/products/shardfall) & CareerVerse (/products/careerverse)",
     ],
   },
   {
@@ -94,19 +108,20 @@ const ROUTES = [
     bullets: [
       "Cross-platform Android & iOS builds (6–12 weeks)",
       "Design system & responsive mobile UI kit in Figma",
-      "Tech stack: Flutter, React Native, Dart, TypeScript, FastAPI",
+      "Proof: Communica (/products/communica) & Operations CRM (/products/operations-crm)",
     ],
   },
   {
-    path: "/services/product-design",
-    title: "UI/UX & Product Design Studio — Netran Studio",
+    path: "/services/mvp-development",
+    title: "Startup MVP Development Studio (4–6 Weeks) — Netran Studio",
     description:
-      "User flows, Figma design systems, and interactive prototypes designed to make complex software clear and intuitive.",
-    h1: "Interfaces that get out of the way.",
-    lead: "Practical UI/UX design focused on user clarity, accessible contrast in light and dark themes, and reusable component systems ready for engineering.",
+      "Go from idea to a live, testable software MVP in 4–6 weeks. Fixed-scope engineering from Mumbai for founders in India and worldwide.",
+    h1: "Ship a real MVP in four to six weeks.",
+    lead: "Focused sprints turning a founder's core hypothesis into a live, testable product in real users' hands—without bloated agencies or six-month delays.",
     bullets: [
-      "User journey mapping & tokenized Figma design system (2–5 weeks)",
-      "Interactive clickable prototypes & responsive breakpoint layouts",
+      "Scoped core workflow shipped in 4–6 weeks",
+      "Read our playbook: The Six-Week MVP (/blog/six-week-mvp)",
+      "Proof: CareerVerse (/products/careerverse) & Operations CRM (/products/operations-crm)",
     ],
   },
   {
@@ -276,8 +291,11 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
-function buildBreadcrumbLd(route) {
+function buildRouteSchemas(route) {
   if (route.path === "/") return "";
+  const schemas = [];
+
+  // BreadcrumbList for all inner routes
   const parts = route.path.split("/").filter(Boolean);
   const items = [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` }];
   let acc = "";
@@ -291,12 +309,40 @@ function buildBreadcrumbLd(route) {
       item: `${SITE_URL}${acc}`,
     });
   });
-  const ld = {
+  schemas.push({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: items,
-  };
-  return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+  });
+
+  // SoftwareApplication for /products/:slug
+  if (route.path.startsWith("/products/")) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: route.h1,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      url: `${SITE_URL}${route.path}`,
+      description: route.description,
+      author: { "@type": "Organization", name: "Netran Studio", url: `${SITE_URL}/` },
+    });
+  }
+
+  // BlogPosting for /blog/:slug
+  if (route.path.startsWith("/blog/")) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: route.h1,
+      description: route.description,
+      url: `${SITE_URL}${route.path}`,
+      author: { "@type": "Person", name: "Meet Patel" },
+      publisher: { "@type": "Organization", name: "Netran Studio", url: `${SITE_URL}/` },
+    });
+  }
+
+  return schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join("");
 }
 
 function renderStaticBody(route) {
@@ -304,15 +350,16 @@ function renderStaticBody(route) {
     ["Home", "/"],
     ["Services", "/services"],
     ["AI Products", "/services/ai-product-development"],
+    ["AI Automation", "/services/ai-workflow-automation"],
     ["Custom Software", "/services/custom-software-development"],
     ["Web Dev", "/services/web-development"],
     ["Mobile Apps", "/services/mobile-app-development"],
-    ["Product Design", "/services/product-design"],
+    ["Startup MVP", "/services/mvp-development"],
     ["Products", "/products"],
     ["Work", "/work"],
     ["Process", "/process"],
     ["About", "/about"],
-    ["Journal", "/blog"],
+    ["Blog", "/blog"],
     ["Contact", "/contact"],
   ]
     .map(([label, href]) => `<a href="${href}">${esc(label)}</a>`)
@@ -320,7 +367,7 @@ function renderStaticBody(route) {
 
   const listHtml = route.bullets.map((b) => `<li>${esc(b)}</li>`).join("");
 
-  return `<div id="root"><header><nav aria-label="Primary">${navLinks}</nav></header><main><h1>${esc(route.h1)}</h1><p>${esc(route.lead)}</p><ul>${listHtml}</ul></main><footer><p>Netran Studio — Mumbai, India · <a href="mailto:contact@netran.in">contact@netran.in</a></p></footer></div>`;
+  return `<div id="root"><header><nav aria-label="Primary">${navLinks}</nav></header><main><h1>${esc(route.h1)}</h1><p>${esc(route.lead)}</p><ul>${listHtml}</ul></main><footer><p>Netran Studio — Mumbai, India · <a href="tel:+918369201414">+91 8369201414</a> · <a href="mailto:contact@netran.in">contact@netran.in</a></p></footer></div>`;
 }
 
 for (const route of ROUTES) {
@@ -357,9 +404,9 @@ for (const route of ROUTES) {
     `<meta name="twitter:description" content="${esc(route.description)}" />`
   );
 
-  const breadcrumbLd = buildBreadcrumbLd(route);
-  if (breadcrumbLd) {
-    html = html.replace("</head>", `${breadcrumbLd}</head>`);
+  const extraSchemas = buildRouteSchemas(route);
+  if (extraSchemas) {
+    html = html.replace("</head>", `${extraSchemas}</head>`);
   }
 
   html = html.replace('<div id="root"></div>', renderStaticBody(route));
@@ -373,4 +420,15 @@ for (const route of ROUTES) {
   }
 }
 
-console.log(`Prerendered ${ROUTES.length} static routes into build/.`);
+// Generate real 404.html with noindex for Cloudflare Pages so unknown URLs return HTTP 404
+let notFoundHtml = baseHtml
+  .replace(/<title>[^<]*<\/title>/, "<title>404 — Page Not Found | Netran Studio</title>")
+  .replace(/<meta name="robots" content="[^"]*"\s*\/>/, '<meta name="robots" content="noindex, nofollow" />')
+  .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, "")
+  .replace(
+    '<div id="root"></div>',
+    '<div id="root"><main><h1>404 — Page Not Found</h1><p>This route does not exist on Netran Studio.</p><p><a href="/">Return to Netran Studio home</a></p></main></div>'
+  );
+fs.writeFileSync(path.join(buildDir, "404.html"), notFoundHtml, "utf8");
+
+console.log(`Prerendered ${ROUTES.length} static routes + 404.html into build/.`);

@@ -37,10 +37,11 @@ const staticRoutes = [
 
 const serviceSlugs = [
   "ai-product-development",
+  "ai-workflow-automation",
   "custom-software-development",
   "web-development",
   "mobile-app-development",
-  "product-design",
+  "mvp-development",
 ];
 
 const dynamicRoutes = [
