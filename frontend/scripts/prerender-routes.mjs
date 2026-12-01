@@ -433,6 +433,17 @@ for (const route of ROUTES) {
   }
 }
 
+// Generate noindex SPA shells for /admin and /admin/login so direct loads return HTTP 200 when 404.html is present
+for (const adminPath of ["admin", "admin/login"]) {
+  const adminHtml = baseHtml
+    .replace(/<title>[^<]*<\/title>/, "<title>Admin — Netran Studio</title>")
+    .replace(/<meta name="robots" content="[^"]*"\s*\/>/, '<meta name="robots" content="noindex, nofollow" />')
+    .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, "");
+  const adminDir = path.join(buildDir, adminPath);
+  fs.mkdirSync(adminDir, { recursive: true });
+  fs.writeFileSync(path.join(adminDir, "index.html"), adminHtml, "utf8");
+}
+
 // Generate real 404.html with noindex for Cloudflare Pages so unknown URLs return HTTP 404
 let notFoundHtml = baseHtml
   .replace(/<title>[^<]*<\/title>/, "<title>404 — Page Not Found | Netran Studio</title>")
