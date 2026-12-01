@@ -20,7 +20,13 @@ const ArticlePage = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [slug]);
+    if (post?.title) {
+      document.title = `${post.title} — Netran Blog`;
+    }
+    return () => {
+      document.title = "Netran — Building AI products from India.";
+    };
+  }, [slug, post]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -41,11 +47,11 @@ const ArticlePage = () => {
     return (
       <main className="mx-auto max-w-7xl px-5 pb-24 pt-40 text-center lg:px-8" data-testid="article-not-found">
         <p className="font-display text-2xl font-extrabold">This essay went downstream.</p>
-        <Link to="/journal" className="btn-primary mt-6 inline-flex px-6 py-3 text-sm">Back to the journal</Link>
+        <Link to="/blog" className="btn-primary mt-6 inline-flex px-6 py-3 text-sm">Back to the blog</Link>
       </main>
     );
 
-  const shareUrl = `${window.location.origin}/journal/${post.slug}`;
+  const shareUrl = `${window.location.origin}/blog/${post.slug}`;
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(shareUrl);
@@ -58,7 +64,7 @@ const ArticlePage = () => {
   };
 
   const shareTo = (network) => {
-    const text = encodeURIComponent(`"${post.title}" — from the Netran journal`);
+    const text = encodeURIComponent(`"${post.title}" — from the Netran blog`);
     const url = encodeURIComponent(shareUrl);
     const hrefs = {
       twitter: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
@@ -73,7 +79,7 @@ const ArticlePage = () => {
 
       <div className="mx-auto max-w-7xl px-5 pb-24 pt-28 lg:px-8">
         <Reveal>
-          <Link to="/journal" data-testid="article-back-link" className="label-mono inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-peri"><ArrowLeft size={12} /> journal</Link>
+          <Link to="/blog" data-testid="article-back-link" className="label-mono inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-peri"><ArrowLeft size={12} /> blog</Link>
         </Reveal>
 
         <header className="mt-8 max-w-3xl">
@@ -139,12 +145,12 @@ const ArticlePage = () => {
             </div>
 
             {/* prev / next */}
-            <nav className="mt-8 grid gap-4 sm:grid-cols-2" aria-label="More essays">
-              <Link to={`/journal/${prev.slug}`} data-testid="article-prev" className="card-surface group p-5 transition-colors hover:border-peri/50">
+            <nav className="mt-8 grid gap-4 sm:grid-cols-2" aria-label="More articles">
+              <Link to={`/blog/${prev.slug}`} data-testid="article-prev" className="card-surface group p-5 transition-colors hover:border-peri/50">
                 <span className="label-mono flex items-center gap-2 text-[10px] text-muted-foreground"><ArrowLeft size={11} /> previous</span>
                 <p className="mt-2 text-sm font-semibold leading-snug transition-colors group-hover:text-peri">{prev.title}</p>
               </Link>
-              <Link to={`/journal/${next.slug}`} data-testid="article-next" className="card-surface group p-5 text-right transition-colors hover:border-peri/50">
+              <Link to={`/blog/${next.slug}`} data-testid="article-next" className="card-surface group p-5 text-right transition-colors hover:border-peri/50">
                 <span className="label-mono flex items-center justify-end gap-2 text-[10px] text-muted-foreground">next <ArrowRight size={11} /></span>
                 <p className="mt-2 text-sm font-semibold leading-snug transition-colors group-hover:text-peri">{next.title}</p>
               </Link>
@@ -160,7 +166,7 @@ const ArticlePage = () => {
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
             {related.map((p) => (
               <Reveal key={p.slug}>
-                <Link to={`/journal/${p.slug}`} data-testid={`related-${p.slug}`} className="card-surface group flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:border-peri/50">
+                <Link to={`/blog/${p.slug}`} data-testid={`related-${p.slug}`} className="card-surface group flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:border-peri/50">
                   <span className="label-mono text-peri">{p.category}</span>
                   <h3 className="mt-3 font-display text-lg font-bold leading-snug tracking-tight transition-colors group-hover:text-peri">{p.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{p.excerpt}</p>

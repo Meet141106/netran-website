@@ -74,7 +74,7 @@ export const WhatWeBuild = () => (
         icon={Layers}
         kicker="arm one — our products"
         title="Apps, games & SaaS we ship ourselves"
-        desc="Rapids, Shardfall, Mintdesk. We feel every trade-off a founder feels, because we are one. The scars make your project faster."
+        desc="CareerVerse, Communica, Shardfall. We build our own products and prototypes to stay close to real engineering trade-offs."
         cta="See the products"
         testid="fork-products-card"
         big
@@ -95,22 +95,16 @@ export const WhatWeBuild = () => (
 
 /* ---------- Featured products: horizontal scroll ---------- */
 const MockUI = ({ p }) => (
-  <div className="pointer-events-none relative h-44 w-full overflow-hidden rounded-xl border border-border bg-surface p-3" aria-hidden="true">
-    <div className="flex gap-1.5">
-      <span className="h-2 w-2 rounded-full bg-peri/70" />
-      <span className="h-2 w-2 rounded-full bg-border" />
-      <span className="h-2 w-2 rounded-full bg-border" />
-    </div>
-    <div className="mt-3 space-y-2">
-      <div className="h-3 w-2/3 rounded bg-border" />
-      <div className="h-3 w-1/2 rounded bg-border/70" />
-    </div>
-    <div className="mt-4 grid grid-cols-3 gap-2">
-      <div className="h-14 rounded-lg bg-peri/20" />
-      <div className="h-14 rounded-lg bg-border/60" />
-      <div className="h-14 rounded-lg bg-indigoelectric/25" />
-    </div>
-    <div className="absolute bottom-3 left-3 right-3 h-6 rounded-md bg-border/50" />
+  <div className="group/img relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-border bg-deep" data-testid={`home-product-visual-${p.slug}`}>
+    <img
+      src={p.image}
+      alt={`${p.name} — ${p.imageLabel || "Concept preview"}`}
+      loading="lazy"
+      className="h-full w-full object-cover transition-transform duration-500 group-hover/img:scale-[1.02]"
+    />
+    <span className="label-mono absolute bottom-2.5 right-2.5 rounded-full border border-white/15 bg-ink/80 px-2.5 py-1 text-[9px] text-white/85 backdrop-blur-sm">
+      {p.imageLabel || "Concept preview"}
+    </span>
   </div>
 );
 
@@ -148,48 +142,51 @@ export const ProductShowcase = () => {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHead
             eyebrow="our products"
-            lines={["Built by us, used by us."]}
-            desc="Every product is labelled honestly — status included. Scroll sideways and meet the family."
+            lines={["Engineered by us, built to last."]}
+            desc="Real software products, systems, and experiments — with verified tech stacks and honest statuses."
           />
           <Reveal>
-            <span className="label-mono hidden items-center gap-2 text-muted-foreground lg:flex" data-cursor="drag">drag / scroll <ArrowUpRight size={13} className="-rotate-45" /></span>
+            <span className="label-mono flex items-center gap-2 text-muted-foreground" data-cursor="drag">
+              <span className="lg:hidden">scroll →</span>
+              <span className="hidden items-center gap-2 lg:flex">drag / scroll <ArrowUpRight size={13} className="-rotate-45" /></span>
+            </span>
           </Reveal>
         </div>
       </div>
       <div
         ref={trackRef}
-        className="mt-12 flex snap-x gap-6 overflow-x-auto px-5 pb-4 lg:mt-14 lg:overflow-visible lg:px-[8vw] lg:pb-0"
+        className="mt-10 flex snap-x gap-5 overflow-x-auto px-5 pb-4 lg:mt-12 lg:overflow-visible lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pb-0"
         data-testid="products-track"
       >
         {PRODUCTS.map((p, i) => (
-          <div key={p.slug} className="w-[84vw] shrink-0 snap-center sm:w-[64vw] lg:w-[38rem]">
+          <div key={p.slug} className="w-[82vw] shrink-0 snap-center sm:w-[56vw] lg:w-[30rem] xl:w-[32rem]">
             <TiltCard testid={`product-card-${p.slug}`} className="h-full">
-              <SpotlightCard testid={`product-card-${p.slug}`} className="flex h-full flex-col p-6 sm:p-8">
+              <SpotlightCard testid={`product-card-${p.slug}`} className="flex h-full flex-col p-5 sm:p-6">
                 <div className="flex items-start justify-between gap-3">
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge kind={p.status}>{p.status}</Badge>
                       <Badge dashed>{p.tag}</Badge>
                     </div>
-                    <h3 className="mt-4 font-display text-3xl font-extrabold lowercase tracking-tightest">{p.name}</h3>
+                    <h3 className="mt-3.5 font-display text-2xl font-extrabold lowercase tracking-tightest sm:text-3xl">{p.name}</h3>
                     <p className="mt-1 text-sm font-medium text-peri">{p.kind}</p>
                   </div>
-                  <span className="label-mono text-muted-foreground/60">0{i + 1}</span>
+                  <span className="label-mono shrink-0 text-muted-foreground/60">0{i + 1}</span>
                 </div>
-                <div className="mt-5"><MockUI p={p} /></div>
-                <p className="mt-5 flex-1 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
-                <p className="mt-4 text-xs font-semibold text-foreground/80">{p.vibe}</p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <div className="mt-4"><MockUI p={p} /></div>
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
+                <p className="mt-3 text-xs font-semibold text-foreground/80">{p.vibe}</p>
+                <div className="mt-3.5 flex flex-wrap gap-1.5">
                   {p.tech.map((t) => <span key={t} className="label-mono rounded-md border border-border px-2 py-1 text-[9px] text-muted-foreground">{t}</span>)}
                 </div>
               </SpotlightCard>
             </TiltCard>
           </div>
         ))}
-        <Link to="/products" data-testid="showcase-all-products" className="group flex w-[60vw] shrink-0 snap-center items-center justify-center rounded-2xl border border-dashed border-border text-muted-foreground transition-colors hover:border-peri hover:text-peri lg:w-[24rem]">
-          <span className="flex flex-col items-center gap-3 text-sm font-semibold">
+        <Link to="/products" data-testid="showcase-all-products" className="group flex w-[60vw] shrink-0 snap-center items-center justify-center rounded-2xl border border-dashed border-border text-muted-foreground transition-colors hover:border-peri hover:text-peri sm:w-[44vw] lg:w-[22rem]">
+          <span className="flex flex-col items-center gap-3 px-6 text-center text-sm font-semibold">
             <ArrowUpRight size={22} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-            All products, filters & waitlists
+            All products &amp; details
           </span>
         </Link>
       </div>
@@ -246,7 +243,7 @@ export const CaseStudies = () => (
       <SectionHead
         eyebrow="featured work"
         lines={["Proof over promises."]}
-        desc="Three sample engagements showing how we run. Names and details are illustrative — the process is exactly this."
+        desc="Real builds and verified projects showing how we engineer systems — challenge, approach, and tangible results."
       />
       <div className="mt-12 grid gap-5 lg:grid-cols-3">
         {CASES.map((c, i) => (

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <defs>
+    <linearGradient id="void" x1="0" y1="0" x2="0" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060913"/>
+      <stop offset="55%" stop-color="#0C1124"/>
+      <stop offset="100%" stop-color="#070A14"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="50%" cy="62%" r="45%">
+      <stop offset="0%" stop-color="#7C6FFF" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#4338CA" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#060913" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="craft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A59DFF"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7C6FFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#7C6FFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#void)"/>
+  <rect width="1280" height="720" fill="url(#aura)"/>
+
+  <!-- Flowing River Currents -->
+  <g stroke="#7C6FFF" stroke-opacity="0.18" stroke-width="2">
+    <path d="M0 140 Q320 90 640 140 T1280 140"/>
+    <path d="M0 240 Q320 190 640 240 T1280 240"/>
+    <path d="M0 340 Q320 290 640 340 T1280 340"/>
+    <path d="M0 440 Q320 390 640 440 T1280 440"/>
+    <path d="M0 540 Q320 490 640 540 T1280 540"/>
+  </g>
+
+  <!-- Vertical Lane Guides -->
+  <line x1="340" y1="0" x2="340" y2="720" stroke="#1E293B" stroke-dasharray="6 10"/>
+  <line x1="640" y1="0" x2="640" y2="720" stroke="#7C6FFF" stroke-opacity="0.15" stroke-dasharray="6 10"/>
+  <line x1="940" y1="0" x2="940" y2="720" stroke="#1E293B" stroke-dasharray="6 10"/>
+
+  <!-- Top Arcade HUD -->
+  <rect x="44" y="36" width="1192" height="56" rx="16" fill="#0E1428" fill-opacity="0.88" stroke="#252F52"/>
+  <text x="74" y="69" fill="#F8FAFC" font-family="monospace" font-size="16" font-weight="700" letter-spacing="0.1em">SHARDFALL // CANVAS 60FPS</text>
+  <rect x="860" y="49" width="150" height="30" rx="8" fill="#7C6FFF" fill-opacity="0.18" stroke="#7C6FFF" stroke-opacity="0.45"/>
+  <text x="935" y="69" text-anchor="middle" fill="#C4B5FD" font-family="monospace" font-size="13" font-weight="700">COMBO x4</text>
+  <rect x="1030" y="49" width="176" height="30" rx="8" fill="#22D3EE" fill-opacity="0.14" stroke="#22D3EE" stroke-opacity="0.4"/>
+  <text x="1118" y="69" text-anchor="middle" fill="#67E8F9" font-family="monospace" font-size="13" font-weight="700">SCORE 02,480</text>
+
+  <!-- Glowing Collectible Shards -->
+  <g>
+    <polygon points="340,175 362,212 318,212" fill="#22D3EE" stroke="#E0F2FE" stroke-width="2"/>
+    <polygon points="640,255 666,300 614,300" fill="#7C6FFF" stroke="#FFFFFF" stroke-width="2.5"/>
+    <polygon points="940,195 962,232 918,232" fill="#22D3EE" stroke="#E0F2FE" stroke-width="2"/>
+    <polygon points="480,385 504,426 456,426" fill="#0B1020" stroke="#7C6FFF" stroke-opacity="0.7" stroke-width="2"/>
+    <polygon points="810,360 834,401 786,401" fill="#7C6FFF" stroke="#E0E7FF" stroke-width="2"/>
+  </g>
+
+  <!-- Player Craft Trail & Craft -->
+  <polygon points="615,575 665,575 680,720 600,720" fill="url(#trail)"/>
+  <polygon points="640,492 706,576 662,592 618,592 574,576" fill="url(#craft)" stroke="#FFFFFF" stroke-width="2.5"/>
+  <polygon points="640,516 664,562 616,562" fill="#E0E7FF" fill-opacity="0.85"/>
+
+  <!-- Bottom Control Hint -->
+  <rect x="470" y="646" width="340" height="36" rx="18" fill="#0E1428" fill-opacity="0.88" stroke="#252F52"/>
+  <text x="640" y="669" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="12" letter-spacing="0.08em">A / D  OR  TOUCH TO STEER</text>
+</svg>

@@ -1,12 +1,21 @@
 import asyncio
+import hmac
+import io
 import json
 import logging
 import os
 import re
+import time
 import uuid
 import ipaddress
+import smtplib
+import ssl
+import zipfile
+from collections import defaultdict, deque
 from contextlib import suppress
 from datetime import datetime, timezone
+from email.message import EmailMessage
+from email.utils import formataddr, formatdate, make_msgid
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -14,8 +23,8 @@ from typing import List, Optional
 from urllib.parse import urlparse
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, APIRouter, HTTPException, UploadFile, File, Query
-from fastapi.responses import StreamingResponse
+from fastapi import FastAPI, APIRouter, Depends, Header, HTTPException, Request, UploadFile, File, Query
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, EmailStr, Field, ConfigDict
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -50,18 +59,147 @@ async def ensure_indexes() -> None:
                 logging.getLogger(__name__).error("ensure_indexes(%s.%s): %s", collection, model.document["name"], exc)
 
 
-app = FastAPI()
+ENABLE_API_DOCS = os.environ.get("ENABLE_API_DOCS", "false").lower() == "true"
+
+app = FastAPI(
+    docs_url="/docs" if ENABLE_API_DOCS else None,
+    redoc_url="/redoc" if ENABLE_API_DOCS else None,
+    openapi_url="/openapi.json" if ENABLE_API_DOCS else None,
+)
 api_router = APIRouter(prefix="/api")
+
+# ---------------- Security: Rate Limiting, Upload Validation, CORS, Admin Auth ----------------
+DEFAULT_CORS_ORIGINS = ["https://netran.in", "https://www.netran.in"]
+
+
+def _parse_cors_origins(raw: str | None) -> list[str]:
+    if not raw:
+        return list(DEFAULT_CORS_ORIGINS)
+    origins = [o.strip().rstrip("/") for o in raw.split(",") if o.strip() and o.strip() != "*"]
+    return origins or list(DEFAULT_CORS_ORIGINS)
+
+
+class _SlidingWindowRateLimiter:
+    def __init__(self) -> None:
+        self._hits: dict[tuple[str, str], deque[float]] = defaultdict(deque)
+        self._lock = asyncio.Lock()
+
+    async def check(self, bucket: str, key: str, limit: int, window_seconds: int) -> tuple[bool, int]:
+        now = time.monotonic()
+        cutoff = now - window_seconds
+        async with self._lock:
+            q = self._hits[(bucket, key)]
+            while q and q[0] <= cutoff:
+                q.popleft()
+            if len(q) >= limit:
+                retry_after = max(1, int(window_seconds - (now - q[0])) + 1)
+                return False, retry_after
+            q.append(now)
+            return True, 0
+
+    def reset(self) -> None:
+        self._hits.clear()
+
+
+rate_limiter = _SlidingWindowRateLimiter()
+
+
+def _client_ip(request: Request) -> str:
+    fwd = request.headers.get("x-forwarded-for")
+    if fwd:
+        first = fwd.split(",")[0].strip()
+        if first:
+            return first
+    return request.client.host if request.client else "unknown"
+
+
+def rate_limit(bucket: str, limit: int, window_seconds: int = 60):
+    async def _dep(request: Request) -> None:
+        allowed, retry_after = await rate_limiter.check(bucket, _client_ip(request), limit, window_seconds)
+        if not allowed:
+            raise HTTPException(
+                status_code=429,
+                detail="Too many requests. Please try again shortly.",
+                headers={"Retry-After": str(retry_after)},
+            )
+    return _dep
+
+
+def _require_admin_token(authorization: Optional[str] = Header(default=None)) -> None:
+    expected = os.environ.get("ADMIN_API_TOKEN", "").strip()
+    if not expected:
+        raise HTTPException(status_code=403, detail="Endpoint disabled")
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Missing bearer token")
+    provided = authorization.removeprefix("Bearer ").strip()
+    if not hmac.compare_digest(provided, expected):
+        raise HTTPException(status_code=403, detail="Invalid bearer token")
+
+
+MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+ALLOWED_UPLOAD_MIMES: dict[str, set[str]] = {
+    ".pdf": {"application/pdf"},
+    ".png": {"image/png"},
+    ".jpg": {"image/jpeg"},
+    ".jpeg": {"image/jpeg"},
+    ".webp": {"image/webp"},
+    ".txt": {"text/plain"},
+    ".docx": {"application/vnd.openxmlformats-officedocument.wordprocessingml.document"},
+}
+
+
+def _validate_upload_content(ext: str, content_type: str | None, data: bytes) -> None:
+    if len(data) == 0:
+        raise HTTPException(status_code=400, detail="Empty file is not allowed")
+    if ext not in ALLOWED_UPLOAD_MIMES:
+        raise HTTPException(status_code=415, detail="Unsupported file extension")
+    if content_type:
+        ct = content_type.split(";")[0].strip().lower()
+        if ct and ct != "application/octet-stream" and ct not in ALLOWED_UPLOAD_MIMES[ext]:
+            raise HTTPException(status_code=415, detail="MIME type does not match file extension")
+
+    if ext == ".pdf":
+        if not data.startswith(b"%PDF-"):
+            raise HTTPException(status_code=415, detail="Invalid PDF file content")
+    elif ext == ".png":
+        if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise HTTPException(status_code=415, detail="Invalid PNG file content")
+    elif ext in (".jpg", ".jpeg"):
+        if not data.startswith(b"\xff\xd8\xff"):
+            raise HTTPException(status_code=415, detail="Invalid JPEG file content")
+    elif ext == ".webp":
+        if not (len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP"):
+            raise HTTPException(status_code=415, detail="Invalid WEBP file content")
+    elif ext == ".txt":
+        if b"\x00" in data:
+            raise HTTPException(status_code=415, detail="Invalid text file content")
+        try:
+            data.decode("utf-8")
+        except UnicodeDecodeError:
+            raise HTTPException(status_code=415, detail="Text file must be valid UTF-8")
+    elif ext == ".docx":
+        if not data.startswith(b"PK\x03\x04"):
+            raise HTTPException(status_code=415, detail="Invalid DOCX file content")
+        try:
+            with zipfile.ZipFile(io.BytesIO(data)) as zf:
+                names = zf.namelist()
+                if "[Content_Types].xml" not in names or not any(n.startswith("word/") for n in names):
+                    raise HTTPException(status_code=415, detail="Invalid DOCX archive structure")
+        except zipfile.BadZipFile:
+            raise HTTPException(status_code=415, detail="Corrupted DOCX archive")
 
 OWNER_EMAIL = os.environ.get("OWNER_EMAIL", "contact@netran.in")
 
-# ---------------- Managed email (Emergent proxy) ----------------
-import httpx
-
-EMAIL_BASE_URL = "https://integrations.emergentagent.com"
-EMAIL_KEY = os.environ["EMERGENT_EMAIL_KEY"]
-EMAIL_FROM_NAME = os.environ["EMAIL_FROM_NAME"]
-EMAIL_REPLY_TO = os.environ.get("EMAIL_REPLY_TO")
+# ---------------- Zoho SMTP Service ----------------
+SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.zoho.in")
+SMTP_PORT = int(os.environ.get("SMTP_PORT", 587))
+SMTP_USERNAME = os.environ.get("SMTP_USERNAME")
+SMTP_PASSWORD = os.environ.get("SMTP_PASSWORD")
+SMTP_FROM_EMAIL = os.environ.get("SMTP_FROM_EMAIL", "contact@netran.in")
+SMTP_FROM_NAME = os.environ.get("SMTP_FROM_NAME", "Netran")
+OWNER_EMAIL = os.environ.get("OWNER_EMAIL", "contact@netran.in")
+EMAIL_REPLY_TO = os.environ.get("EMAIL_REPLY_TO", "contact@netran.in")
+SMTP_TIMEOUT = int(os.environ.get("SMTP_TIMEOUT", 15))
 
 _SHORTENERS = ("bit.ly", "tinyurl.com", "t.co", "is.gd", "cutt.ly", "goo.gl", "rebrand.ly")
 _CRED_ASK = ("reply with your password", "reply with the code", "send your password", "cvv",
@@ -136,19 +274,71 @@ def _assert_safe_email(subject: str, html: str) -> None:
                 raise ValueError(f"Anchor text {m.group(1)!r} != real link host {real!r} (G3)")
 
 
-async def send_email(*, to: str, subject: str, html: str, reply_to: str | None = None) -> str | None:
+def _send_smtp_sync(
+    *,
+    to_email: str,
+    subject: str,
+    html_content: str,
+    text_content: str,
+    reply_to: str | None = None,
+) -> str:
+    """Synchronous SMTP worker with STARTTLS; executes off the event loop via asyncio.to_thread."""
+    if not SMTP_USERNAME or not SMTP_PASSWORD:
+        raise ValueError("SMTP credentials not configured (SMTP_USERNAME or SMTP_PASSWORD is not set)")
+
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = formataddr((SMTP_FROM_NAME, SMTP_FROM_EMAIL))
+    msg["To"] = to_email
+    reply_addr = reply_to or EMAIL_REPLY_TO
+    if reply_addr:
+        msg["Reply-To"] = reply_addr
+    msg["Date"] = formatdate(localtime=True)
+    domain = SMTP_FROM_EMAIL.split("@")[-1] if "@" in SMTP_FROM_EMAIL else "netran.in"
+    msg["Message-ID"] = make_msgid(domain=domain)
+
+    # Multi-part: clean plain-text fallback + HTML alternative
+    msg.set_content(text_content or "Notification from Netran.")
+    msg.add_alternative(html_content, subtype="html")
+
+    context = ssl.create_default_context()
+    with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=SMTP_TIMEOUT) as server:
+        server.ehlo()
+        server.starttls(context=context)
+        server.ehlo()
+        server.login(SMTP_USERNAME, SMTP_PASSWORD)
+        server.send_message(msg)
+
+    return msg["Message-ID"]
+
+
+async def send_email(
+    *,
+    to: str,
+    subject: str,
+    html: str,
+    text: str | None = None,
+    reply_to: str | None = None,
+) -> str | None:
     _assert_safe_email(subject, html)
-    payload = {"to": [to], "subject": subject, "html": html, "from_name": EMAIL_FROM_NAME}
-    if reply_to or EMAIL_REPLY_TO:
-        payload["contact_email"] = reply_to or EMAIL_REPLY_TO
-    async with httpx.AsyncClient(timeout=30) as http:
-        resp = await http.post(
-            f"{EMAIL_BASE_URL}/api/v1/email/send",
-            headers={"X-Email-Key": EMAIL_KEY},
-            json=payload,
-        )
-    resp.raise_for_status()
-    return resp.json().get("id")
+    plain_text = text or re.sub(r"<[^>]+>", " ", html).strip()
+    return await asyncio.to_thread(
+        _send_smtp_sync,
+        to_email=to,
+        subject=subject,
+        html_content=html,
+        text_content=plain_text,
+        reply_to=reply_to,
+    )
+
+
+def _owner_notify_text(title: str, rows: list[tuple[str, str]]) -> str:
+    lines = [f"{SMTP_FROM_NAME} — {title}", "New submission from netran.in", "=" * 36]
+    for k, v in rows:
+        lines.append(f"{k}: {v}")
+    lines.append("=" * 36)
+    lines.append(f"Reply within 24 hours. Sent by {SMTP_FROM_NAME}.")
+    return "\n".join(lines)
 
 
 def _owner_notify_html(title: str, rows: list[tuple[str, str]]) -> str:
@@ -161,11 +351,11 @@ def _owner_notify_html(title: str, rows: list[tuple[str, str]]) -> str:
         f'<table role="presentation" width="100%" style="background:#f6f7fb;padding:24px">'
         f"<tr><td><table role=\"presentation\" width=\"100%\" style=\"max-width:560px;background:#ffffff;"
         f'border-radius:12px;border:1px solid #e6e8f0"><tr><td style="padding:24px;font-family:Arial,sans-serif">'
-        f'<h2 style="margin:0 0 4px;font-size:18px">{escape(EMAIL_FROM_NAME)} — {escape(title)}</h2>'
+        f'<h2 style="margin:0 0 4px;font-size:18px">{escape(SMTP_FROM_NAME)} — {escape(title)}</h2>'
         f'<p style="margin:0 0 16px;color:#666;font-size:13px">New submission from netran.in</p>'
         f'<table role="presentation" width="100%">{cells}</table>'
         f'<p style="margin:16px 0 0;font-size:12px;color:#888">Reply within 24 hours — it\'s the promise. '
-        f'Sent by {escape(EMAIL_FROM_NAME)}. We never ask for your password or card details by email.</p>'
+        f'Sent by {escape(SMTP_FROM_NAME)}. We never ask for your password or card details by email.</p>'
         f"</td></tr></table></td></tr></table>"
     )
 
@@ -222,7 +412,7 @@ async def health():
     return {"ok": True, "studio": "netran", "location": "Mumbai, India"}
 
 
-@api_router.post("/status", response_model=StatusCheck)
+@api_router.post("/status", response_model=StatusCheck, dependencies=[Depends(_require_admin_token)])
 async def create_status_check(input: StatusCheckCreate):
     status_obj = StatusCheck(**input.model_dump())
     doc = status_obj.model_dump()
@@ -231,7 +421,7 @@ async def create_status_check(input: StatusCheckCreate):
     return status_obj
 
 
-@api_router.get("/status", response_model=List[StatusCheck])
+@api_router.get("/status", response_model=List[StatusCheck], dependencies=[Depends(_require_admin_token)])
 async def get_status_checks(limit: int = Query(20, ge=1, le=100)):
     items = await db.status_checks.find({}, {"_id": 0}).sort("timestamp", -1).limit(limit).to_list(limit)
     for check in items:
@@ -241,7 +431,7 @@ async def get_status_checks(limit: int = Query(20, ge=1, le=100)):
 
 
 # ---------------- Forms ----------------
-@api_router.post("/contact")
+@api_router.post("/contact", dependencies=[Depends(rate_limit("contact", 5, 60))])
 async def submit_contact(data: EnquiryIn):
     doc = data.model_dump()
     doc.update({"id": str(uuid.uuid4()), "created_at": _iso(datetime.now(timezone.utc))})
@@ -263,14 +453,16 @@ async def submit_contact(data: EnquiryIn):
             to=OWNER_EMAIL,
             subject=f"New project enquiry — {doc['name']}",
             html=_owner_notify_html("New project enquiry", rows),
+            text=_owner_notify_text("New project enquiry", rows),
+            reply_to=doc["email"],
         )
     except Exception as exc:
         email_sent = False
-        logging.getLogger(__name__).warning("contact notify failed: %s", exc)
+        logging.getLogger(__name__).warning("contact notify failed: %s", type(exc).__name__)
     return {"ok": True, "id": doc["id"], "email_sent": email_sent}
 
 
-@api_router.post("/waitlist")
+@api_router.post("/waitlist", dependencies=[Depends(rate_limit("waitlist", 5, 60))])
 async def join_waitlist(data: WaitlistIn):
     email = data.email.lower()
     existing = await db.waitlist.find_one({"email": email}, {"_id": 0})
@@ -280,17 +472,20 @@ async def join_waitlist(data: WaitlistIn):
     doc.update({"email": email, "id": str(uuid.uuid4()), "created_at": _iso(datetime.now(timezone.utc))})
     await db.waitlist.insert_one(doc)
     try:
+        rows = [("Product", data.product), ("Email", email)]
         await send_email(
             to=OWNER_EMAIL,
             subject=f"Waitlist signup — {data.product}",
-            html=_owner_notify_html("Waitlist signup", [("Product", data.product), ("Email", email)]),
+            html=_owner_notify_html("Waitlist signup", rows),
+            text=_owner_notify_text("Waitlist signup", rows),
+            reply_to=email,
         )
     except Exception as exc:
-        logging.getLogger(__name__).warning("waitlist notify failed: %s", exc)
+        logging.getLogger(__name__).warning("waitlist notify failed: %s", type(exc).__name__)
     return {"ok": True, "already": False}
 
 
-@api_router.post("/newsletter")
+@api_router.post("/newsletter", dependencies=[Depends(rate_limit("newsletter", 5, 60))])
 async def subscribe_newsletter(data: NewsletterIn):
     email = data.email.lower()
     existing = await db.newsletter.find_one({"email": email}, {"_id": 0})
@@ -298,17 +493,30 @@ async def subscribe_newsletter(data: NewsletterIn):
         return {"ok": True, "already": True}
     doc = {"email": email, "id": str(uuid.uuid4()), "created_at": _iso(datetime.now(timezone.utc))}
     await db.newsletter.insert_one(doc)
+    try:
+        rows = [("Subscription", "Studio Newsletter"), ("Subscriber Email", email)]
+        await send_email(
+            to=OWNER_EMAIL,
+            subject="New newsletter subscriber",
+            html=_owner_notify_html("New newsletter subscriber", rows),
+            text=_owner_notify_text("New newsletter subscriber", rows),
+            reply_to=email,
+        )
+    except Exception as exc:
+        logging.getLogger(__name__).warning("newsletter notify failed: %s", type(exc).__name__)
     return {"ok": True, "already": False}
 
 
-@api_router.post("/upload")
+@api_router.post("/upload", dependencies=[Depends(rate_limit("upload", 5, 60))])
 async def upload_file(file: UploadFile = File(...)):
-    if file.size and file.size > 5 * 1024 * 1024:
+    if file.size and file.size > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=413, detail="File too large — 5 MB max")
-    contents = await file.read()
-    if len(contents) > 5 * 1024 * 1024:
+    contents = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(contents) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=413, detail="File too large — 5 MB max")
     safe_name = re.sub(r"[^A-Za-z0-9._-]", "_", file.filename or "attachment")[:80]
+    ext = Path(safe_name).suffix.lower()
+    _validate_upload_content(ext, file.content_type, contents)
     stored = f"{uuid.uuid4().hex[:8]}_{safe_name}"
     updir = ROOT_DIR / "uploads"
     updir.mkdir(exist_ok=True)
@@ -327,7 +535,7 @@ IDEA_SYSTEM = (
 )
 
 
-@api_router.post("/ai/idea")
+@api_router.post("/ai/idea", dependencies=[Depends(rate_limit("ai_idea", 10, 60))])
 async def ai_idea(data: IdeaIn):
     idea = data.idea.strip()
     if len(idea) < 4:
@@ -379,9 +587,9 @@ app.include_router(api_router)
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=os.environ.get("CORS_ORIGINS", "*").split(","),
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=_parse_cors_origins(os.environ.get("CORS_ORIGINS")),
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")

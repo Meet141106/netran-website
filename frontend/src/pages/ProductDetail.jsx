@@ -9,84 +9,23 @@ import { postWaitlist } from "../lib/api";
 
 const PLATFORM_ICONS = { Web: Globe, "Android / iOS": Smartphone, Mobile: Smartphone };
 
-/* ------- realistic UI mockup per product ------- */
-const MockUI = ({ p }) => {
-  const m = p.mock;
-  if (m.game)
-    return (
-      <div className="relative h-72 overflow-hidden rounded-2xl border border-border bg-deep" data-testid={`product-mock-${p.slug}`} aria-label={`${p.name} gameplay mockup`}>
-        <svg viewBox="0 0 320 240" className="h-full w-full" aria-hidden="true">
-          <defs>
-            <linearGradient id="rv" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#0E1220" /><stop offset="1" stopColor="#0B0F14" />
-            </linearGradient>
-          </defs>
-          <rect width="320" height="240" fill="url(#rv)" />
-          {[0, 1, 2, 3].map((i) => (
-            <path key={i} d={`M0 ${50 + i * 48} Q80 ${36 + i * 48} 160 ${50 + i * 48} T320 ${50 + i * 48}`} stroke="rgba(120,112,255,0.14)" fill="none" strokeWidth="1.5" />
-          ))}
-          <polygon points="80,40 90,58 70,58" fill="#7870FF" stroke="#fff" strokeWidth="1.5" />
-          <polygon points="230,80 240,98 220,98" fill="#0B0F14" stroke="rgba(120,112,255,0.6)" strokeWidth="1.5" />
-          <polygon points="150,130 160,148 140,148" fill="#7870FF" stroke="#fff" strokeWidth="1.5" />
-          <polygon points="260,170 270,188 250,188" fill="#0B0F14" stroke="rgba(120,112,255,0.6)" strokeWidth="1.5" />
-          <polygon points="120,206 200,206 186,222 134,222" fill="#7870FF" />
-          <text x="16" y="26" fill="rgba(255,255,255,0.85)" fontFamily="monospace" fontSize="11" fontWeight="700">SCORE 120</text>
-          <text x="246" y="26" fill="rgba(255,255,255,0.5)" fontFamily="monospace" fontSize="10">▲▲▲</text>
-        </svg>
-        <Badge kind={p.status} testid={`product-mock-badge-${p.slug}`}>{p.status}</Badge>
-      </div>
-    );
-
-  if (m.dashboard)
-    return (
-      <div className="overflow-hidden rounded-2xl border border-border bg-deep p-4" data-testid={`product-mock-${p.slug}`} aria-label={`${p.name} dashboard mockup`}>
-        <div className="flex items-center justify-between">
-          <div className="flex gap-1.5"><span className="h-2 w-2 rounded-full bg-peri/70" /><span className="h-2 w-2 rounded-full bg-border" /><span className="h-2 w-2 rounded-full bg-border" /></div>
-          <span className="label-mono text-[9px] text-muted-foreground">{m.title}</span>
-        </div>
-        <div className="mt-4 grid grid-cols-3 gap-3">
-          {["Quotes sent", "Invoices paid", "Bookings"].map((l, i) => (
-            <div key={l} className="rounded-xl bg-surface p-3">
-              <p className="label-mono text-[8px] text-muted-foreground">{l}</p>
-              <p className={`mt-1.5 font-display text-lg font-extrabold ${i === 1 ? "text-peri" : ""}`}>{["12", "9", "21"][i]}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-3 grid grid-cols-[1fr_2fr] gap-3">
-          <div className="space-y-2 rounded-xl bg-surface p-3">
-            {["Overview", "Quotes", "Invoices", "Clients"].map((n, i) => (
-              <div key={n} className={`rounded-md px-2.5 py-1.5 text-[10px] font-semibold ${i === 0 ? "bg-peri/20 text-peri" : "text-muted-foreground"}`}>{n}</div>
-            ))}
-          </div>
-          <div className="rounded-xl bg-surface p-3">
-            <p className="label-mono text-[8px] text-muted-foreground">recent activity</p>
-            {["Invoice #1042 marked paid", "Quote sent — Sharma Textiles", "New booking — Sat 4 PM", "Invoice #1041 sent"].map((a) => (
-              <div key={a} className="mt-2 flex items-center gap-2 text-[10px] text-foreground/80">
-                <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-peri" />{a}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-
-  return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-deep p-4" data-testid={`product-mock-${p.slug}`} aria-label={`${p.name} workspace mockup`}>
-      <div className="flex items-center justify-between">
-        <div className="flex gap-1.5"><span className="h-2 w-2 rounded-full bg-peri/70" /><span className="h-2 w-2 rounded-full bg-border" /><span className="h-2 w-2 rounded-full bg-border" /></div>
-        <span className="label-mono text-[9px] text-muted-foreground">{m.title}</span>
-      </div>
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        {m.columns.map((c) => (
-          <div key={c.label} className="rounded-xl bg-surface p-3">
-            <p className="label-mono text-[8px] text-peri">{c.label}</p>
-            <p className="mt-2 whitespace-pre-line text-[10px] leading-relaxed text-foreground/80">{c.body}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
+/* ------- product visual preview ------- */
+const MockUI = ({ p }) => (
+  <div
+    className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border bg-deep shadow-xl"
+    data-testid={`product-mock-${p.slug}`}
+    aria-label={`${p.name} — ${p.imageLabel || "Concept preview"}`}
+  >
+    <img
+      src={p.image}
+      alt={`${p.name} — ${p.imageLabel || "Concept preview"}`}
+      className="h-full w-full object-cover"
+    />
+    <span className="label-mono absolute bottom-3 right-3 rounded-full border border-white/15 bg-ink/85 px-3 py-1 text-[10px] text-white/90 backdrop-blur-sm">
+      {p.imageLabel || "Concept preview"}
+    </span>
+  </div>
+);
 
 /* ------- waitlist form (reused for coming-soon states) ------- */
 const WaitlistForm = ({ p }) => {
@@ -142,11 +81,21 @@ const ProductDetail = () => {
       </main>
     );
 
-  const accessAction = p.status === "Coming soon"
-    ? <WaitlistForm p={p} />
+  const accessAction = p.slug === "shardfall" || p.status === "Playground"
+    ? (
+      <Link to="/#playground" className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm">
+        Play in playground <ArrowRight size={14} />
+      </Link>
+    )
+    : p.status === "Completed"
+    ? (
+      <a href={`mailto:contact@netran.in?subject=Case Study: ${p.name}`} data-testid={`detail-cta-${p.slug}`} className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm">
+        Request architecture overview <ArrowRight size={14} />
+      </a>
+    )
     : (
-      <a href={`mailto:contact@netran.in?subject=Access to ${p.name}`} data-testid={`detail-cta-${p.slug}`} className="btn-primary inline-flex px-6 py-3 text-sm">
-        {p.status === "Live" ? "Get access" : "Request invite"} <ArrowRight size={14} />
+      <a href={`mailto:contact@netran.in?subject=Project Inquiry: ${p.name}`} data-testid={`detail-cta-${p.slug}`} className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm">
+        Request demo / collaboration <ArrowRight size={14} />
       </a>
     );
 
@@ -175,7 +124,7 @@ const ProductDetail = () => {
             <p className="mt-4 text-sm font-semibold text-foreground/85">{p.vibe}</p>
             <div className="mt-7">{accessAction}</div>
             <p className="label-mono mt-4 text-[10px] text-muted-foreground">
-              {p.status === "Coming soon" ? "no release date yet — waitlist gets the first slots" : "store / download links go live at launch"}
+              {p.status === "Playground" ? "playable directly in your desktop or mobile browser" : p.status === "Completed" ? "production system • client data confidential" : "prototype / research build • verified implementation"}
             </p>
           </Reveal>
         </div>

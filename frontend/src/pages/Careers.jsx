@@ -1,43 +1,36 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { MapPin, Waves, Rocket, Compass, Mail, ArrowRight, GraduationCap, Code2, Palette, FlaskConical } from "lucide-react";
-import { Reveal, SectionHead, SpotlightCard, SplitLines, Badge } from "../components/fx";
+import { MapPin, Waves, Rocket, Compass, Mail, ArrowRight, GraduationCap } from "lucide-react";
+import { Reveal, SectionHead, SplitLines } from "../components/fx";
 import PitchForm from "../components/PitchForm";
 import { SITE } from "../data/content";
 
-const ROLES = [
-  { icon: Code2, title: "Frontend Engineer", type: "Contract / Project", status: "Open", blurb: "React, motion and pixel-perfect builds. You care about 60fps and the last 4px." },
-  { icon: FlaskConical, title: "AI / Backend Engineer", type: "Contract / Project", status: "Open", blurb: "LLM features, RAG, FastAPI. You ship working intelligence, not demos." },
-  { icon: Palette, title: "Product Designer", type: "Contract / Project", status: "Open", blurb: "UI/UX with taste and motion sense. You design in Figma and defend your choices." },
-];
-
 const INTERNSHIPS = [
-  { title: "Engineering Intern", note: "Students welcome — especially from Mumbai colleges. Real code, real reviews, real ships." },
-  { title: "Design Intern", note: "Portfolio over pedigree. Bring curiosity and a Figma file you're proud of." },
+  { title: "Engineering Intern (Mumbai / Remote)", note: "Engineering students welcome — especially from Mumbai colleges (D.J. Sanghvi, VJTI, SPIT). Real GitHub repos, real PR reviews, real production code." },
+  { title: "Design & Research Intern", note: "Curiosity and portfolio over pedigree. Bring real user problem thinking and a Figma prototype you are proud to walk through." },
 ];
 
 const PERKS = [
   "Remote-first, async-friendly",
-  "Work on products, not just tickets",
+  "Work on real systems, not throwaway tickets",
   "Your name on what you ship",
-  "Flexible hours around studies",
-  "Learn the full stack of a real studio",
-  "Straight feedback, no corporate fog",
+  "Flexible hours around exams and classes",
+  "Learn the full engineering stack of a modern studio",
+  "Direct founder mentorship, no corporate fog",
 ];
 
 const HOW_IT_WORKS = [
   { step: "01", title: "Send a short pitch", body: "Who you are, what you build, and one thing you shipped that you're proud of. A link to your work beats a long resume." },
   { step: "02", title: "A real conversation", body: "If it's a fit, we talk — a 30-minute call with Meet. No whiteboard gauntlet, no trick questions." },
-  { step: "03", title: "A paid trial task", body: "A small, scoped, paid piece of real work. Both sides get to feel the fit before committing." },
-  { step: "04", title: "Join the crew", body: "Ongoing project work with clear scope, weekly check-ins, and your name on what ships." },
+  { step: "03", title: "A small trial task", body: "A focused, scoped piece of real work so both sides get to feel the fit before committing." },
+  { step: "04", title: "Join the internship", body: "Project work with clear scope, weekly check-ins, and your name on what ships." },
 ];
 
 const Careers = () => (
   <main id="top" className="mx-auto max-w-7xl px-5 pb-24 pt-32 lg:px-8" data-testid="careers-page">
     <SectionHead
-      eyebrow="careers & collaborate"
-      lines={["Build with a studio", "that ships."]}
-      desc="Netran is small by design. When a project needs more hands, we bring in collaborators who care about craft. Here's how to join — and how to pitch."
+      eyebrow="internships"
+      lines={["Intern with a studio", "that ships."]}
+      desc="Netran offers hands-on internships for student developers and designers who care about software craft. Work on real projects, learn the full stack, and ship code with your name on it."
     />
 
     {/* who we are strip */}
@@ -50,40 +43,20 @@ const Careers = () => (
       </div>
     </Reveal>
 
-    {/* open roles */}
-    <section id="roles" className="mt-16 scroll-mt-28">
-      <Reveal><p className="eyebrow">open roles</p></Reveal>
-      <div className="mt-8 grid gap-5 lg:grid-cols-3">
-        {ROLES.map((r, i) => (
-          <Reveal key={r.title} delay={i * 0.07}>
-            <SpotlightCard className="flex h-full flex-col p-7" testid={`role-${i}`}>
-              <div className="flex items-start justify-between">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-peri/15 text-peri"><r.icon size={19} /></span>
-                <Badge kind="Live">{r.status}</Badge>
-              </div>
-              <h3 className="mt-4 font-display text-xl font-bold tracking-tight">{r.title}</h3>
-              <p className="label-mono mt-1 text-[10px] text-muted-foreground">{r.type}</p>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{r.blurb}</p>
-              <a href="#pitch" data-testid={`role-apply-${i}`} className="label-mono mt-5 inline-flex items-center gap-1.5 text-[10px] text-peri">
-                pitch for this <ArrowRight size={11} />
-              </a>
-            </SpotlightCard>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-
     {/* internships */}
-    <section id="internships" className="mt-20 scroll-mt-28">
-      <Reveal><p className="eyebrow">internships</p></Reveal>
+    <section id="internships" className="mt-16 scroll-mt-28">
+      <Reveal><p className="eyebrow">internship tracks</p></Reveal>
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         {INTERNSHIPS.map((r, i) => (
           <Reveal key={r.title} delay={i * 0.07}>
             <div className="card-surface flex h-full items-start gap-4 p-7" data-testid={`internship-${i}`}>
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-peri/15 text-peri"><GraduationCap size={19} /></span>
-              <div>
+              <div className="flex-1">
                 <h3 className="font-display text-lg font-bold tracking-tight">{r.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{r.note}</p>
+                <a href="#pitch" data-testid={`internship-apply-${i}`} className="label-mono mt-4 inline-flex items-center gap-1.5 text-[10px] text-peri">
+                  pitch for this track <ArrowRight size={11} />
+                </a>
               </div>
             </div>
           </Reveal>

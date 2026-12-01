@@ -9,11 +9,12 @@ const ITEMS = [
   { id: "services", label: "Services", hint: "Work with us", icon: Wrench, to: "/services", group: "Pages" },
   { id: "work", label: "Work", hint: "Case studies", icon: Briefcase, to: "/work", group: "Pages" },
   { id: "about", label: "About", hint: "Meet the founder", icon: User, to: "/about", group: "Pages" },
-  { id: "journal", label: "Journal", hint: "Essays & field notes", icon: Newspaper, to: "/journal", group: "Pages" },
+  { id: "blog", label: "Blog", hint: "Essays & field notes", icon: Newspaper, to: "/blog", group: "Pages" },
   { id: "contact", label: "Contact", hint: "Get a quote", icon: Mail, to: "/contact", group: "Pages" },
-  { id: "rapids", label: "Rapids", hint: "AI workspace for creators", icon: Droplets, to: "/products/rapids", group: "Products" },
-  { id: "shardfall", label: "Shardfall", hint: "Casual mobile game", icon: Gamepad2, to: "/products/shardfall", group: "Products" },
-  { id: "mintdesk", label: "Mintdesk", hint: "SaaS for small business", icon: Bot, to: "/products/mintdesk", group: "Products" },
+  { id: "careerverse", label: "CareerVerse", hint: "AI recruitment & placement engine", icon: Bot, to: "/products/careerverse", group: "Products" },
+  { id: "communica", label: "Communica", hint: "NGO community & aid platform", icon: Droplets, to: "/products/communica", group: "Products" },
+  { id: "operations-crm", label: "Travel & Visa Operations CRM", hint: "Business workflow & operations platform", icon: Layers, to: "/products/operations-crm", group: "Products" },
+  { id: "shardfall", label: "Shardfall", hint: "In-browser canvas game", icon: Gamepad2, to: "/products/shardfall", group: "Products" },
 ];
 
 const CommandPalette = ({ open, setOpen }) => {
@@ -125,7 +126,7 @@ const CommandPalette = ({ open, setOpen }) => {
             <div ref={listRef} className="max-h-80 overflow-y-auto p-2" data-testid="command-palette-list">
               {results.length === 0 ? (
                 <p className="px-4 py-10 text-center text-sm text-muted-foreground" data-testid="command-palette-empty">
-                  Nothing called "{query}". Try "products" or "rapids".
+                  Nothing called "{query}". Try "products" or "careerverse".
                 </p>
               ) : (
                 Object.entries(grouped).map(([group, items]) => (
@@ -146,7 +147,7 @@ const CommandPalette = ({ open, setOpen }) => {
                           className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left transition-colors ${isActive ? "bg-peri/15 text-peri" : "text-foreground"}`}
                         >
                           <span className="flex items-center gap-3">
-                            <span className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${isActive ? "bg-peri/20" : "bg-white/5"}`}>
+                            <span className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${isActive ? "bg-peri/20" : "bg-muted/60 dark:bg-white/5"}`}>
                               <Icon size={15} />
                             </span>
                             <span>

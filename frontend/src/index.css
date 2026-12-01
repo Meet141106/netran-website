@@ -32,28 +32,28 @@
 
 .light {
     --surface: #FFFFFF;
-    --raised: #F1F5F9;
-    --peri-soft: #2501FD;
-    --glow-line: rgba(37, 1, 253, 0.15);
-    --background: 210 40% 98%;     /* #F8FAFC */
-    --foreground: 221 39% 6%;      /* ink */
-    --card: 0 0% 100%;
-    --card-foreground: 221 39% 6%;
+    --raised: #F3F4F6;
+    --peri-soft: #4F46E5;
+    --glow-line: rgba(79, 70, 229, 0.14);
+    --background: 40 20% 98%;      /* #FAF9F7 warm white */
+    --foreground: 222 47% 11%;     /* #0F172A deep navy */
+    --card: 0 0% 100%;             /* #FFFFFF */
+    --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 221 39% 6%;
-    --primary: 247 100% 49%;       /* electric indigo on light */
+    --popover-foreground: 222 47% 11%;
+    --primary: 243 75% 59%;        /* #4F46E5 Netran purple */
     --primary-foreground: 0 0% 100%;
-    --secondary: 214 32% 91%;
-    --secondary-foreground: 221 39% 6%;
-    --muted: 214 32% 91%;
-    --muted-foreground: 215 25% 41%;   /* #475569 */
-    --accent: 214 32% 91%;
-    --accent-foreground: 221 39% 6%;
-    --destructive: 0 84% 60%;
+    --secondary: 220 14% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 14% 94%;
+    --muted-foreground: 215 20% 40%;   /* readable slate */
+    --accent: 220 14% 94%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 55%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 247 100% 49%;
+    --border: 220 14% 89%;
+    --input: 220 14% 88%;
+    --ring: 243 75% 59%;
 }
 
 @layer base {

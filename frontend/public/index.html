@@ -1,11 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="light">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="https://customer-assets-agu9un31.emergentagent.net/job_netran-shards--2gihsmcc/artifacts/ccb8694e86a79e26_netran-app-icon-1024.png" type="image/png" />
-    <link rel="apple-touch-icon" href="https://customer-assets-agu9un31.emergentagent.net/job_netran-shards--2gihsmcc/artifacts/ccb8694e86a79e26_netran-app-icon-1024.png" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("netran-theme");
+          var root = document.documentElement;
+          if (saved === "dark") {
+            root.classList.remove("light");
+            root.classList.add("dark");
+          } else {
+            root.classList.remove("dark");
+            root.classList.add("light");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" href="%PUBLIC_URL%/assets/netran-app-icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/assets/netran-app-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0B0F14" />
+    <meta name="theme-color" content="#FAF9F7" />
     <meta name="description" content="Netran is a Mumbai studio building AI products, apps, games and SaaS — and taking on client builds. From idea to shipped, fast. Replies within 24 hours." />
     <meta property="og:title" content="Netran — Building AI products from India." />
     <meta property="og:description" content="Apps, games, SaaS and full-spectrum client tech from Mumbai. Straight answers, fast replies, no surprises." />
@@ -24,7 +39,7 @@
         "url": "https://netran.in",
         "slogan": "Building AI products from India.",
         "location": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN" } },
-        "founder": { "@type": "Person", "name": "Meet" },
+        "founder": { "@type": "Person", "name": "Meet Patel" },
         "email": "contact@netran.in"
       }
     </script>

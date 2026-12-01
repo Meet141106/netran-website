@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
-import { Check, Copy, Plus, Clock, ShieldCheck, IndianRupee } from "lucide-react";
+import { Check, Copy, Clock, ShieldCheck, IndianRupee } from "lucide-react";
 import { toast } from "sonner";
 import { Reveal, SectionHead, Marquee, Magnetic, SplitLines } from "../fx";
 import { TECH_STACK, JOURNAL_POSTS, SITE } from "../../data/content";
@@ -41,56 +41,44 @@ export const TechMarquee = () => {
   );
 };
 
-/* ---------- Trust area: your slot here + promises ---------- */
-const SlotCard = () => (
-  <div className="flex min-h-[210px] flex-col items-center justify-center rounded-2xl border border-dashed border-border p-8 text-center transition-colors duration-300 hover:border-peri/60" data-testid="trust-slot">
-    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-peri/10 text-peri"><Plus size={18} /></span>
-    <p className="mt-4 text-sm font-semibold">Your project could be here</p>
-    <p className="mt-1 text-xs text-muted-foreground">We don't fake client logos. The next card is being earned.</p>
-  </div>
-);
-
+/* ---------- Trust area: promises ---------- */
 export const TrustArea = () => (
-  <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+  <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
     <SectionHead
       eyebrow="trust, the honest way"
       lines={["No invented logos. No fake numbers."]}
       desc="We're early, and we say so. Here's what's true instead."
     />
-    <div className="mt-12 grid gap-5 lg:grid-cols-3">
+    <div className="mt-9 grid gap-4 lg:grid-cols-3">
       {[
         { icon: Clock, title: "Replies within 24 hours", desc: "Every message gets a human answer in a day. Usually hours." },
         { icon: IndianRupee, title: "Free first consultation", desc: "Thirty minutes with Meet. No deck, no pitch, no obligation." },
         { icon: ShieldCheck, title: "Your IP stays yours", desc: "NDA on request, code handed over, nothing held hostage." },
       ].map((t, i) => (
-        <Reveal key={t.title} delay={i * 0.07}>
-          <div className="card-surface flex h-full flex-col gap-3 p-7" data-testid={`trust-promise-${i}`}>
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-peri/15 text-peri"><t.icon size={19} /></span>
-            <h3 className="font-display text-xl font-bold tracking-tight">{t.title}</h3>
+        <Reveal key={t.title} delay={i * 0.07} className="h-full">
+          <div className="card-surface flex h-full flex-col gap-2.5 p-5" data-testid={`trust-promise-${i}`}>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-peri/15 text-peri"><t.icon size={17} /></span>
+            <h3 className="font-display text-lg font-bold tracking-tight">{t.title}</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">{t.desc}</p>
           </div>
         </Reveal>
       ))}
     </div>
-    <div className="mt-5 grid gap-5 sm:grid-cols-2">
-      <Reveal><SlotCard /></Reveal>
-      <Reveal delay={0.08}><SlotCard /></Reveal>
-    </div>
   </section>
 );
 
-/* ---------- Journal preview ---------- */
+/* ---------- Blog preview ---------- */
 export const JournalPreview = () => (
   <section className="border-y border-border bg-surface/40">
     <div className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <SectionHead eyebrow="journal" lines={["Notes from the water."]} />
-        <Reveal><Link to="/journal" data-testid="journal-all-link" className="btn-ghost px-5 py-3 text-sm">All posts</Link></Reveal>
+        <SectionHead eyebrow="blog" lines={["Notes from the studio."]} />
+        <Reveal><Link to="/blog" data-testid="journal-all-link" className="btn-ghost px-5 py-3 text-sm">All posts</Link></Reveal>
       </div>
       <div className="mt-12 grid gap-5 lg:grid-cols-3">
         {JOURNAL_POSTS.map((p, i) => (
           <Reveal key={p.slug} delay={i * 0.07}>
-            <Link to={`/journal/${p.slug}`} className="card-surface group flex h-full cursor-pointer flex-col p-7 transition-all duration-300 hover:-translate-y-1 hover:border-peri/50" data-testid={`journal-preview-${p.slug}`}>
+            <Link to={`/blog/${p.slug}`} className="card-surface group flex h-full cursor-pointer flex-col p-7 transition-all duration-300 hover:-translate-y-1 hover:border-peri/50" data-testid={`journal-preview-${p.slug}`}>
               <div className="flex items-center justify-between">
                 <span className="label-mono text-peri">{p.category}</span>
                 <span className="label-mono text-[9px] text-muted-foreground">{p.date}</span>

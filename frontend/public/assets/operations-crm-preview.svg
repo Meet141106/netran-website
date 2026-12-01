@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0B1020"/>
+      <stop offset="100%" stop-color="#090D1A"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="25%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#7C6FFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7C6FFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="80%" cy="80%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141B31" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0E1426" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#glow1)"/>
+  <rect width="1280" height="720" fill="url(#glow2)"/>
+
+  <!-- Main App Window -->
+  <rect x="64" y="48" width="1152" height="624" rx="22" fill="#0D1222" stroke="#262F4D" stroke-width="1.5"/>
+
+  <!-- Top Chrome -->
+  <rect x="64" y="48" width="1152" height="48" rx="22" fill="#11172B"/>
+  <rect x="64" y="76" width="1152" height="20" fill="#11172B"/>
+  <line x1="64" y1="96" x2="1216" y2="96" stroke="#1E2642" stroke-width="1"/>
+  <circle cx="96" cy="72" r="5" fill="#475569"/>
+  <circle cx="114" cy="72" r="5" fill="#475569"/>
+  <circle cx="132" cy="72" r="5" fill="#475569"/>
+  <text x="168" y="76" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="0.06em">OPERATIONS CRM — WORKFLOW ENGINE</text>
+  <rect x="1036" y="61" width="152" height="24" rx="12" fill="#7C6FFF" fill-opacity="0.18" stroke="#7C6FFF" stroke-opacity="0.45"/>
+  <text x="1112" y="77" text-anchor="middle" fill="#A59DFF" font-family="monospace" font-size="11" font-weight="600">RBAC ACTIVE</text>
+
+  <!-- Left Sidebar -->
+  <rect x="64" y="96" width="210" height="576" fill="#0B101E"/>
+  <line x1="274" y1="96" x2="274" y2="672" stroke="#1E2642" stroke-width="1"/>
+  <rect x="86" y="124" width="166" height="38" rx="10" fill="#7C6FFF" fill-opacity="0.18" stroke="#7C6FFF" stroke-opacity="0.45"/>
+  <circle cx="106" cy="143" r="5" fill="#7C6FFF"/>
+  <text x="122" y="147" fill="#F1F5F9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Visa Pipeline</text>
+
+  <g fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">
+    <circle cx="106" cy="191" r="4" fill="#475569"/>
+    <text x="122" y="195">Lead Intake</text>
+    <circle cx="106" cy="233" r="4" fill="#475569"/>
+    <text x="122" y="237">Quotation PDFs</text>
+    <circle cx="106" cy="275" r="4" fill="#475569"/>
+    <text x="122" y="279">Document Vault</text>
+    <circle cx="106" cy="317" r="4" fill="#475569"/>
+    <text x="122" y="321">GST Invoicing</text>
+    <circle cx="106" cy="359" r="4" fill="#475569"/>
+    <text x="122" y="363">Audit Logs</text>
+  </g>
+
+  <!-- Top Summary Strip -->
+  <rect x="304" y="122" width="280" height="92" rx="14" fill="url(#cardGrad)" stroke="#232C4A"/>
+  <text x="324" y="150" fill="#94A3B8" font-family="monospace" font-size="11">LEAD QUALIFICATION</text>
+  <text x="324" y="182" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Stage-Based Flow</text>
+  <rect x="324" y="196" width="120" height="4" rx="2" fill="#7C6FFF"/>
+
+  <rect x="604" y="122" width="280" height="92" rx="14" fill="url(#cardGrad)" stroke="#232C4A"/>
+  <text x="624" y="150" fill="#94A3B8" font-family="monospace" font-size="11">QUOTATION ENGINE</text>
+  <text x="624" y="182" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Automated PDF</text>
+  <rect x="624" y="196" width="145" height="4" rx="2" fill="#22D3EE"/>
+
+  <rect x="904" y="122" width="280" height="92" rx="14" fill="url(#cardGrad)" stroke="#232C4A"/>
+  <text x="924" y="150" fill="#94A3B8" font-family="monospace" font-size="11">VISA MILESTONES</text>
+  <text x="924" y="182" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Multi-Stage Sync</text>
+  <rect x="924" y="196" width="135" height="4" rx="2" fill="#34D399"/>
+
+  <!-- 4 Kanban Columns -->
+  <!-- Col 1 -->
+  <rect x="304" y="240" width="206" height="404" rx="14" fill="#101629" stroke="#1E2642"/>
+  <text x="322" y="270" fill="#CBD5E1" font-family="monospace" font-size="11" font-weight="700">01 / INQUIRY</text>
+  <rect x="320" y="290" width="174" height="84" rx="10" fill="#171F38" stroke="#2B365A"/>
+  <rect x="334" y="308" width="94" height="8" rx="4" fill="#E2E8F0" fill-opacity="0.85"/>
+  <rect x="334" y="326" width="138" height="6" rx="3" fill="#64748B" fill-opacity="0.6"/>
+  <rect x="334" y="346" width="66" height="16" rx="6" fill="#7C6FFF" fill-opacity="0.2"/>
+  <rect x="320" y="388" width="174" height="84" rx="10" fill="#171F38" stroke="#2B365A"/>
+  <rect x="334" y="406" width="108" height="8" rx="4" fill="#E2E8F0" fill-opacity="0.85"/>
+  <rect x="334" y="424" width="122" height="6" rx="3" fill="#64748B" fill-opacity="0.6"/>
+  <rect x="334" y="444" width="76" height="16" rx="6" fill="#22D3EE" fill-opacity="0.2"/>
+
+  <!-- Col 2 -->
+  <rect x="530" y="240" width="206" height="404" rx="14" fill="#101629" stroke="#1E2642"/>
+  <text x="548" y="270" fill="#CBD5E1" font-family="monospace" font-size="11" font-weight="700">02 / QUOTE SENT</text>
+  <rect x="546" y="290" width="174" height="96" rx="10" fill="#171F38" stroke="#7C6FFF" stroke-opacity="0.5"/>
+  <rect x="560" y="308" width="114" height="8" rx="4" fill="#F8FAFC"/>
+  <rect x="560" y="326" width="136" height="6" rx="3" fill="#64748B" fill-opacity="0.65"/>
+  <rect x="560" y="346" width="90" height="22" rx="6" fill="#7C6FFF" fill-opacity="0.25"/>
+  <text x="605" y="361" text-anchor="middle" fill="#C4B5FD" font-family="monospace" font-size="10">PDF READY</text>
+
+  <!-- Col 3 -->
+  <rect x="756" y="240" width="206" height="404" rx="14" fill="#101629" stroke="#1E2642"/>
+  <text x="774" y="270" fill="#CBD5E1" font-family="monospace" font-size="11" font-weight="700">03 / DOCS VERIFIED</text>
+  <rect x="772" y="290" width="174" height="84" rx="10" fill="#171F38" stroke="#2B365A"/>
+  <rect x="786" y="308" width="104" height="8" rx="4" fill="#E2E8F0" fill-opacity="0.85"/>
+  <rect x="786" y="326" width="134" height="6" rx="3" fill="#64748B" fill-opacity="0.6"/>
+  <rect x="786" y="346" width="76" height="16" rx="6" fill="#34D399" fill-opacity="0.2"/>
+  <rect x="772" y="388" width="174" height="84" rx="10" fill="#171F38" stroke="#2B365A"/>
+  <rect x="786" y="406" width="88" height="8" rx="4" fill="#E2E8F0" fill-opacity="0.85"/>
+  <rect x="786" y="424" width="128" height="6" rx="3" fill="#64748B" fill-opacity="0.6"/>
+
+  <!-- Col 4 -->
+  <rect x="982" y="240" width="202" height="404" rx="14" fill="#101629" stroke="#1E2642"/>
+  <text x="1000" y="270" fill="#34D399" font-family="monospace" font-size="11" font-weight="700">04 / APPROVED</text>
+  <rect x="998" y="290" width="170" height="112" rx="10" fill="#171F38" stroke="#34D399" stroke-opacity="0.45"/>
+  <rect x="1012" y="308" width="110" height="8" rx="4" fill="#F8FAFC"/>
+  <rect x="1012" y="326" width="136" height="6" rx="3" fill="#64748B" fill-opacity="0.6"/>
+  <rect x="1012" y="348" width="102" height="6" rx="3" fill="#64748B" fill-opacity="0.6"/>
+  <rect x="1012" y="368" width="84" height="20" rx="6" fill="#34D399" fill-opacity="0.2"/>
+  <text x="1054" y="382" text-anchor="middle" fill="#6EE7B7" font-family="monospace" font-size="10">INVOICED</text>
+</svg>

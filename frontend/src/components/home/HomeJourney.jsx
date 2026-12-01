@@ -443,8 +443,8 @@ export const FounderNote = () => (
               <polygon points="34,9 40,9 40,39 34,39" fill="#7870FF" opacity="0.35" />
             </svg>
           </div>
-          <span className="label-mono absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-dashed border-amber-400/50 bg-surface px-3 py-1.5 text-[9px] text-amber-300/90">
-            Founder photo — coming soon
+          <span className="label-mono absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-peri/40 bg-surface px-3 py-1.5 text-[9px] text-peri font-semibold">
+            Meet Patel — Founder &amp; Developer
           </span>
         </div>
       </Reveal>
@@ -452,7 +452,7 @@ export const FounderNote = () => (
         <Reveal><p className="eyebrow">the founder</p></Reveal>
         <Reveal delay={0.08}>
           <blockquote className="mt-6 font-display text-2xl font-bold leading-snug tracking-tight sm:text-[1.75rem]" data-testid="founder-quote">
-            "Hi, I'm Meet. I'm a student builder from Mumbai, and Netran is my studio for apps, games and AI products. I build things the way I travel: pick a direction, move fast, and learn from every rapid. If you have an idea, I'd love to hear it."
+            "Hi, I'm Meet Patel — B.Tech IT student at D.J. Sanghvi College of Engineering (following a 94.6% Diploma from S.B.M.P.). Netran is my studio in Mumbai where we build full-stack web platforms, cross-platform mobile apps, and applied AI tools."
           </blockquote>
         </Reveal>
         <Reveal delay={0.16}>
@@ -460,8 +460,13 @@ export const FounderNote = () => (
             <Magnetic>
               <Link to="/about" data-testid="founder-about-link" className="btn-ghost px-5 py-3 text-sm">The full story <ArrowUpRight size={14} /></Link>
             </Magnetic>
-            <a href={`mailto:${SITE.founderEmail}`} data-testid="founder-email-link" className="label-mono flex items-center gap-2 text-muted-foreground transition-colors hover:text-peri">
-              <Mail size={13} /> {SITE.founderEmail}
+            {SITE.socials.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="label-mono text-muted-foreground transition-colors hover:text-peri">
+                {s.label} ↗
+              </a>
+            ))}
+            <a href={`mailto:${SITE.email}`} data-testid="founder-email-link" className="label-mono flex items-center gap-2 text-muted-foreground transition-colors hover:text-peri">
+              <Mail size={13} /> {SITE.email}
             </a>
             <span className="label-mono text-muted-foreground/70"><MumbaiClock /></span>
           </div>

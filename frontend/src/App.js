@@ -1,8 +1,8 @@
 import React, { Suspense, lazy, useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, Navigate, useParams } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { Toaster } from "sonner";
-import { ThemeCtx, useLenis, useThemeState, usePrefersReducedMotion } from "./lib/hooks";
+import { ThemeCtx, useLenis, useThemeState, useTheme, usePrefersReducedMotion } from "./lib/hooks";
 import { Preloader, TrailLine, CookieNotice, ShardBurst } from "./components/fx";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -45,7 +45,13 @@ class ErrorBoundary extends React.Component {
   }
 }
 
+const BlogSlugRedirect = () => {
+  const { slug } = useParams();
+  return <Navigate to={`/blog/${slug}`} replace />;
+};
+
 const Shell = () => {
+  const [theme] = useTheme();
   const location = useLocation();
   const [loading, setLoading] = useState(() => !sessionStorage.getItem("netran-seen"));
   const [cmdk, setCmdk] = useState(false);
@@ -93,8 +99,10 @@ const Shell = () => {
               <Route path="/work" element={<Work />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
-              <Route path="/journal" element={<Journal />} />
-              <Route path="/journal/:slug" element={<ArticlePage />} />
+              <Route path="/blog" element={<Journal />} />
+              <Route path="/blog/:slug" element={<ArticlePage />} />
+              <Route path="/journal" element={<Navigate to="/blog" replace />} />
+              <Route path="/journal/:slug" element={<BlogSlugRedirect />} />
               <Route path="/process" element={<Process />} />
               <Route path="/careers" element={<Careers />} />
               <Route path="/privacy" element={<Legal />} />
@@ -106,7 +114,7 @@ const Shell = () => {
       </main>
       <Footer />
       <CookieNotice />
-      <Toaster position="bottom-right" theme="dark" toastOptions={{ style: { borderRadius: "12px" } }} />
+      <Toaster position="bottom-right" theme={theme} toastOptions={{ style: { borderRadius: "12px" } }} />
     </>
   );
 };

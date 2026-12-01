@@ -21,23 +21,27 @@ export const usePrefersReducedMotion = () => {
 export const useIsTouch = () =>
   useMemo(() => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches, []);
 
-/* Theme: dark is default (hero experience). Toggle adds/removes .light on <html>. */
+/* Theme: light is default for first-time visitors; saved preference is respected. */
 export const useThemeState = () => {
   const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem("netran-theme");
-    if (saved) return saved;
-    return "dark"; // dark is the hero experience; toggle persists from there
+    try {
+      const saved = localStorage.getItem("netran-theme");
+      if (saved === "dark" || saved === "light") return saved;
+    } catch {}
+    return "light";
   });
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("light", theme === "light");
-    root.classList.toggle("dark", theme !== "light");
-    localStorage.setItem("netran-theme", theme);
+    root.classList.toggle("dark", theme === "dark");
+    try {
+      localStorage.setItem("netran-theme", theme);
+    } catch {}
   }, [theme]);
   return [theme, useCallback(() => setTheme((t) => (t === "light" ? "dark" : "light")), [])];
 };
 
-export const ThemeCtx = createContext(["dark", () => {}]);
+export const ThemeCtx = createContext(["light", () => {}]);
 export const useTheme = () => useContext(ThemeCtx);
 
 /* Lenis + GSAP handshake. One instance for the whole app. */

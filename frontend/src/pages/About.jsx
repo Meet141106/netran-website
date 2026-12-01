@@ -4,10 +4,10 @@ import { Reveal, SectionHead, SplitLines, Badge, Magnetic } from "../components/
 import { VALUES, SITE, FOUNDER } from "../data/content";
 
 const TIMELINE = [
-  { when: "The first systems", what: "A Hospital Management System in Python + Tkinter — one of Meet's early projects — followed by Blood Donor Management, Courier Management, an e-commerce build and CareerVerse. The bug bites for good." },
-  { when: "The name", what: "Netran is born. The name carries an ambition: build technology that matters — ideas into useful products, experiences people genuinely value." },
-  { when: "Today", what: "A studio of one plus collaborators: shipping products, taking client builds, learning from every rapid." },
-  { when: "Next summit", what: `B.Tech IT at ${FOUNDER.college.split(",")[0]} — likely final year (pending confirmation). Netran by night, growing one honest project at a time.` },
+  { when: "Foundations & First Systems", what: "Engineering early desktop & management systems: a Python + Tkinter Hospital Management System, Blood Donor Management, and logistics builds. The focus was simple: build software that solves a concrete problem." },
+  { when: "Diploma in IT (94.6%)", what: "Completed Diploma in Information Technology at SVKM's Shri Bhagubhai Mafatlal Polytechnic, graduating with a 94.60% aggregate (9.44 GPA) and deep grounding in software development fundamentals." },
+  { when: "B.Tech IT & Netran", what: "Pursuing B.Tech in Information Technology at SVKM's Dwarkadas J. Sanghvi College of Engineering, Mumbai. Founded Netran to build software with momentum — shipping real products, client systems, and AI tools." },
+  { when: "Hackathon & Research Wins", what: "Awarded 1st Runner-Up at HackOps 2025 for CareerVerse (AI recruitment engine), and presented peer-reviewed research at Technoscript 2025 for Communica (NGO community platform)." },
 ];
 
 const About = () => (
@@ -27,38 +27,59 @@ const About = () => (
           <p className="text-foreground font-semibold">
             "We build things people keep."
           </p>
-          <div className="card-surface mt-6 flex items-start gap-4 p-6" data-testid="founder-education">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-peri/15 text-peri"><GraduationCap size={19} /></span>
-            <div>
-              <p className="font-semibold text-foreground">{FOUNDER.degree}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{FOUNDER.college}</p>
-              <p className="mt-1 text-xs text-muted-foreground/70">{FOUNDER.year}</p>
+          <div className="space-y-3 mt-6">
+            <div className="card-surface flex items-start gap-4 p-5" data-testid="founder-education">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-peri/15 text-peri"><GraduationCap size={18} /></span>
+              <div>
+                <p className="font-semibold text-foreground text-sm">{FOUNDER.degree}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{FOUNDER.college}</p>
+                <p className="mt-0.5 text-[10px] text-peri font-mono">{FOUNDER.year}</p>
+              </div>
+            </div>
+            <div className="card-surface flex items-start gap-4 p-5" data-testid="founder-diploma">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-400"><GraduationCap size={18} /></span>
+              <div>
+                <p className="font-semibold text-foreground text-sm">{FOUNDER.diploma}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">SVKM's Shri Bhagubhai Mafatlal Polytechnic, Mumbai</p>
+              </div>
             </div>
           </div>
         </div>
 
         <div className="space-y-4">
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-border">
-              <img
-                src="https://images.unsplash.com/photo-1612860173150-1b469df784cc?crop=entropy&cs=srgb&fm=jpg&q=85"
-                alt="Minimal modern architecture in Mumbai"
-                loading="lazy"
-                className="h-64 w-full object-cover opacity-80"
-                data-testid="about-mumbai-photo"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
-              <p className="label-mono absolute bottom-4 left-5 text-white/90">{SITE.coords} — home water</p>
+            <div className="card-surface p-6" data-testid="about-photo-area">
+              <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-xl border border-border bg-gradient-to-br from-raised to-deep p-6 text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-peri/30 bg-peri/10">
+                  <img src={SITE.assets.iconN} alt="Netran" className="h-9 w-9 object-contain" />
+                </div>
+                <h4 className="mt-4 font-display text-xl font-bold">Meet Patel</h4>
+                <p className="label-mono mt-1 text-[10px] text-peri">Founder &amp; Full-Stack Developer</p>
+                <p className="mt-2 text-xs text-muted-foreground max-w-xs">
+                  Mumbai, India • D.J. Sanghvi B.Tech IT • HackOps '25 1st Runner-Up
+                </p>
+                <div className="mt-5 flex items-center justify-center gap-5">
+                  {SITE.socials.map((s) => (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="label-mono text-[10px] text-peri hover:underline"
+                    >
+                      {s.label} ↗
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="card-surface p-6" data-testid="about-photo-area">
-              <div className="flex aspect-[4/3] items-center justify-center rounded-xl border border-dashed border-border bg-surface">
-                <div className="text-center">
-                  <Mountain size={22} className="mx-auto text-peri" />
-                  <p className="label-mono mt-3 text-[10px] text-muted-foreground">[Founder photo & trip shots — coming soon]</p>
-                </div>
-              </div>
+            <div className="card-surface p-6">
+              <p className="label-mono text-[10px] text-peri">what netran builds</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Full-stack web platforms, cross-platform Flutter mobile apps, and applied AI workflows — built from {SITE.location} ({SITE.coords}).
+              </p>
             </div>
           </Reveal>
         </div>
@@ -100,7 +121,7 @@ const About = () => (
           ))}
         </div>
         <Reveal delay={0.1}>
-          <p className="label-mono mt-4 text-[10px] text-muted-foreground/70">favourite trip: {FOUNDER.favouriteTrip}</p>
+          <p className="label-mono mt-4 text-[10px] text-muted-foreground/70">focus areas: {FOUNDER.interests.slice(0, 3).join(" • ")}</p>
         </Reveal>
       </div>
     </section>
@@ -140,8 +161,8 @@ const About = () => (
               <Magnetic>
                 <Link to="/contact" className="btn-primary inline-flex px-6 py-3.5 text-sm" data-testid="about-cta">Say hi — first call is free <ArrowRight size={14} /></Link>
               </Magnetic>
-              <a href={`mailto:${SITE.founderEmail}`} className="label-mono flex items-center gap-2 text-muted-foreground transition-colors hover:text-peri" data-testid="about-email">
-                <Mail size={13} /> {SITE.founderEmail}
+              <a href={`mailto:${SITE.email}`} className="label-mono flex items-center gap-2 text-muted-foreground transition-colors hover:text-peri" data-testid="about-email">
+                <Mail size={13} /> {SITE.email}
               </a>
             </div>
           </Reveal>

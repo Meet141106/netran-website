@@ -43,15 +43,17 @@ export const Wordmark = ({ size = 22, onClick, testid = "nav-logo-link" }) => {
 };
 
 /* ---------------- Status + sample badges ---------------- */
-export const Badge = ({ kind = "Beta", dashed = false, children, testid }) => (
+export const Badge = ({ kind = "Prototype", dashed = false, children, testid }) => (
   <span
     data-testid={testid}
     className={`label-mono inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 ${
-      dashed ? "border-dashed border-amber-400/50 text-amber-300/90" : "border-border bg-white/5 text-muted-foreground"
+      dashed ? "border-dashed border-amber-500/50 text-amber-700 dark:text-amber-300/90" : "border-border bg-muted/60 dark:bg-white/5 text-muted-foreground"
     }`}
   >
-    {kind === "Live" && <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulseglow" />}
-    {kind === "Beta" && <span className="h-1.5 w-1.5 rounded-full bg-peri animate-pulseglow" />}
+    {(kind === "Live" || kind === "Completed") && <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulseglow" />}
+    {(kind === "Beta" || kind === "Prototype") && <span className="h-1.5 w-1.5 rounded-full bg-peri animate-pulseglow" />}
+    {kind === "Development" && <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulseglow" />}
+    {kind === "Playground" && <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulseglow" />}
     {children || kind}
   </span>
 );

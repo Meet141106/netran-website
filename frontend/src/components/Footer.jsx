@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
-import { Twitter, Instagram, Linkedin, Youtube, Facebook, MapPin, Send, Check } from "lucide-react";
+import { Twitter, Instagram, Linkedin, Youtube, Facebook, Github, MapPin, Send, Check } from "lucide-react";
 import { Wordmark, ShardMark, Reveal } from "./fx";
 import { SITE, SERVICES } from "../data/content";
 import { postNewsletter } from "../lib/api";
 
-const ICONS = { twitter: Twitter, instagram: Instagram, linkedin: Linkedin, youtube: Youtube, facebook: Facebook };
+const ICONS = { twitter: Twitter, instagram: Instagram, linkedin: Linkedin, youtube: Youtube, facebook: Facebook, github: Github };
 
 export const MumbaiClock = ({ className = "" }) => {
   const [time, setTime] = useState(() =>
@@ -71,14 +71,14 @@ const Footer = () => {
   return (
     <footer className="relative overflow-hidden border-t border-border bg-surface" data-testid="footer">
       <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[720px] -translate-x-1/2 rounded-full bg-peri/10 blur-[120px]" />
-      <div className="mx-auto max-w-7xl px-5 pb-10 pt-16 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div className="mx-auto max-w-7xl px-5 pb-7 pt-10 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
-            <Wordmark size={26} testid="footer-logo" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
+            <Wordmark size={24} testid="footer-logo" />
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Building AI products from India. Apps, games, SaaS — and client builds we're proud to sign.
             </p>
-            <div className="mt-5 flex gap-2">
+            <div className="mt-4 flex gap-2">
               {SITE.socials.map((s) => {
                 const Icon = ICONS[s.icon];
                 return (
@@ -92,10 +92,10 @@ const Footer = () => {
 
           <nav aria-label="Site">
             <p className="label-mono text-muted-foreground">Site</p>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3 space-y-1.5 text-sm">
               {[
                 ["Products", "/products"], ["Services", "/services"], ["Work", "/work"],
-                ["About", "/about"], ["Journal", "/journal"], ["Process", "/process"],
+                ["About", "/about"], ["Blog", "/blog"], ["Process", "/process"],
                 ["Careers", "/careers"], ["Contact", "/contact"],
               ].map(([label, to]) => (
                 <li key={to}><Link to={to} className="text-muted-foreground transition-colors hover:text-peri" data-testid={`footer-link-${label.toLowerCase()}`}>{label}</Link></li>
@@ -105,7 +105,7 @@ const Footer = () => {
 
           <nav aria-label="Services">
             <p className="label-mono text-muted-foreground">Popular services</p>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3 space-y-1.5 text-sm">
               {SERVICES.slice(0, 5).map((s) => (
                 <li key={s.slug}><Link to={`/services#${s.slug}`} className="text-muted-foreground transition-colors hover:text-peri" data-testid={`footer-service-${s.slug}`}>{s.title}</Link></li>
               ))}
@@ -114,9 +114,9 @@ const Footer = () => {
 
           <div>
             <p className="label-mono text-muted-foreground">The Mumbai Dispatch</p>
-            <p className="mt-4 text-sm text-muted-foreground">One email a month: what we shipped, what broke, what we learned. No spam, ever.</p>
-            <div className="mt-4"><Newsletter /></div>
-            <div className="mt-6 flex items-center gap-2 text-xs text-muted-foreground">
+            <p className="mt-3 text-sm text-muted-foreground">One email a month: what we shipped, what broke, what we learned. No spam, ever.</p>
+            <div className="mt-3"><Newsletter /></div>
+            <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
               <MapPin size={13} className="text-peri" />
               <span>{SITE.coords}</span>
               <span className="text-border">|</span>
@@ -125,23 +125,23 @@ const Footer = () => {
           </div>
         </div>
 
-        <Reveal className="mt-16 select-none">
+        <Reveal className="mt-8 select-none">
           <div className="relative flex items-center justify-between" aria-hidden="true">
-            <span className="font-display text-[18vw] font-extrabold lowercase leading-[0.8] tracking-tightest outline-word lg:text-[13rem]">netran</span>
+            <span className="font-display text-[11vw] font-extrabold lowercase leading-[0.82] tracking-tightest outline-word lg:text-[8rem]">netran</span>
             <motion.button
-              className="absolute right-0 bottom-4 hidden text-peri md:block"
+              className="absolute right-0 bottom-2 hidden text-peri md:block"
               onClick={() => window.dispatchEvent(new CustomEvent("netran:easteregg"))}
               whileHover={{ rotate: -10, scale: 1.15 }}
               data-testid="footer-easter-egg"
               aria-label="A hidden surprise"
             >
-              <ShardMark size={44} />
+              <ShardMark size={36} />
             </motion.button>
           </div>
         </Reveal>
 
-        <div className="mt-6 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <span data-testid="footer-legal">Netran, operated by Meet [surname], Mumbai. All rights reserved.</span>
+        <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <span data-testid="footer-legal">Netran, operated by Meet Patel, Mumbai. All rights reserved.</span>
           <div className="flex gap-5">
             <a href={`mailto:${SITE.email}`} className="transition-colors hover:text-peri" data-testid="footer-email">{SITE.email}</a>
             <Link to="/privacy" className="transition-colors hover:text-peri">Privacy</Link>
