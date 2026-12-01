@@ -4,6 +4,7 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, Clock, PenLine, Twitter, Linkedin, Link2, Check } from "lucide-react";
 import { Reveal, Badge } from "../components/fx";
+import SeoHead from "../components/SeoHead";
 import { JOURNAL_POSTS, FOUNDER } from "../data/content";
 
 const ArticlePage = () => {
@@ -20,13 +21,7 @@ const ArticlePage = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (post?.title) {
-      document.title = `${post.title} — Netran Blog`;
-    }
-    return () => {
-      document.title = "Netran — Building AI products from India.";
-    };
-  }, [slug, post]);
+  }, [slug]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -75,6 +70,33 @@ const ArticlePage = () => {
 
   return (
     <main id="top" className="relative" data-testid={`article-${post.slug}`}>
+      <SeoHead
+        title={`${post.title} — Netran Blog`}
+        description={post.excerpt}
+        path={`/blog/${post.slug}`}
+        type="article"
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: post.title,
+            description: post.excerpt,
+            datePublished: post.date,
+            author: { "@type": "Person", name: FOUNDER.name },
+            publisher: { "@type": "Organization", name: "Netran", url: "https://netran.in/" },
+            mainEntityOfPage: `https://netran.in/blog/${post.slug}`,
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://netran.in/" },
+              { "@type": "ListItem", position: 2, name: "Blog", item: "https://netran.in/blog" },
+              { "@type": "ListItem", position: 3, name: post.title, item: `https://netran.in/blog/${post.slug}` },
+            ],
+          },
+        ]}
+      />
       <motion.div className="fixed left-0 top-0 z-[65] h-[3px] w-full origin-left bg-peri" style={{ scaleX: progress }} data-testid="reading-progress" />
 
       <div className="mx-auto max-w-7xl px-5 pb-24 pt-28 lg:px-8">

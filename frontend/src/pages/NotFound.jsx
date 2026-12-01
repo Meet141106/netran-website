@@ -2,10 +2,17 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Compass } from "lucide-react";
 import { Magnetic, Reveal } from "../components/fx";
+import SeoHead from "../components/SeoHead";
 import { SITE } from "../data/content";
 
 const NotFound = () => (
   <main className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 text-center" data-testid="notfound-page">
+    <SeoHead
+      title="Page Not Found (404) — Netran"
+      description="The requested page could not be found on netran.in."
+      path="/404"
+      noindex
+    />
     <div className="pointer-events-none absolute left-1/2 top-1/2 h-[400px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-peri/15 blur-[130px]" />
     {/* official Netran app icon, drifting like it lost the river */}
     <motion.img

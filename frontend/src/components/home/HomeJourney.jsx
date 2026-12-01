@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Play, Sparkles, RotateCcw, Trophy, Gamepad2, Bot, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { Reveal, SectionHead, Badge, Magnetic } from "../fx";
+import { EmailActions } from "../EmailActions";
 import { PROCESS, SITE } from "../../data/content";
 import { MumbaiClock } from "../Footer";
 import { streamIdea } from "../../lib/api";
@@ -465,9 +466,9 @@ export const FounderNote = () => (
                 {s.label} ↗
               </a>
             ))}
-            <a href={`mailto:${SITE.email}`} data-testid="founder-email-link" className="label-mono flex items-center gap-2 text-muted-foreground transition-colors hover:text-peri">
-              <Mail size={13} /> {SITE.email}
-            </a>
+            <div data-testid="founder-email-link">
+              <EmailActions testIdPrefix="founder-email" />
+            </div>
             <span className="label-mono text-muted-foreground/70"><MumbaiClock /></span>
           </div>
         </Reveal>

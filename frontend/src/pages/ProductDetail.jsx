@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, Check, Monitor, Smartphone, Globe } from "lucide-react";
 import { Reveal, Badge, SplitLines, TiltCard, SpotlightCard } from "../components/fx";
+import SeoHead from "../components/SeoHead";
 import { PRODUCTS } from "../data/content";
 import { postWaitlist } from "../lib/api";
 
@@ -89,18 +90,44 @@ const ProductDetail = () => {
     )
     : p.status === "Completed"
     ? (
-      <a href={`mailto:contact@netran.in?subject=Case Study: ${p.name}`} data-testid={`detail-cta-${p.slug}`} className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm">
+      <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Case Study: ${p.name}`)}`} data-testid={`detail-cta-${p.slug}`} className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm">
         Request architecture overview <ArrowRight size={14} />
       </a>
     )
     : (
-      <a href={`mailto:contact@netran.in?subject=Project Inquiry: ${p.name}`} data-testid={`detail-cta-${p.slug}`} className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm">
+      <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Project Inquiry: ${p.name}`)}`} data-testid={`detail-cta-${p.slug}`} className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm">
         Request demo / collaboration <ArrowRight size={14} />
       </a>
     );
 
   return (
     <main id="top" className="mx-auto max-w-7xl px-5 pb-24 pt-28 lg:px-8" data-testid={`product-detail-${p.slug}`}>
+      <SeoHead
+        title={`${p.name} — ${p.kind} | Netran`}
+        description={p.desc}
+        path={`/products/${p.slug}`}
+        image={p.image ? `https://netran.in${p.image}` : undefined}
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: p.name,
+            applicationCategory: p.kind,
+            operatingSystem: p.platforms.join(", "),
+            description: p.desc,
+            author: { "@type": "Organization", name: "Netran", url: "https://netran.in/" },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://netran.in/" },
+              { "@type": "ListItem", position: 2, name: "Products", item: "https://netran.in/products" },
+              { "@type": "ListItem", position: 3, name: p.name, item: `https://netran.in/products/${p.slug}` },
+            ],
+          },
+        ]}
+      />
       <Reveal>
         <Link to="/products" data-testid="detail-back-link" className="label-mono inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-peri"><ArrowLeft size={12} /> all products</Link>
       </Reveal>

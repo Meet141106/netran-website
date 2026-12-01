@@ -1,20 +1,25 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Clock, ArrowUpRight } from "lucide-react";
 import { Reveal, SectionHead } from "../components/fx";
+import SeoHead from "../components/SeoHead";
 import { JOURNAL_POSTS } from "../data/content";
 
-const Journal = () => {
-  useEffect(() => {
-    document.title = "Blog — Netran";
-    return () => {
-      document.title = "Netran — Building AI products from India.";
-    };
-  }, []);
-
-  return (
+const Journal = () => (
   <main id="top" className="mx-auto max-w-7xl px-5 pb-24 pt-32 lg:px-8" data-testid="blog-page">
+    <SeoHead
+      title="Blog & Engineering Field Notes — Netran Studio"
+      description="Essays on product engineering, focused MVP sprints, and building AI & software products from Mumbai, India."
+      path="/blog"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        name: "Netran Blog",
+        url: "https://netran.in/blog",
+        author: { "@type": "Person", name: "Meet Patel" },
+      }}
+    />
     <SectionHead
+      as="h1"
       eyebrow="blog"
       lines={["Blog & field notes."]}
       desc="Essays on shipping, AI craft and building from Mumbai — written by Meet, dated and real."
@@ -38,7 +43,6 @@ const Journal = () => {
       ))}
     </div>
   </main>
-  );
-};
+);
 
 export default Journal;

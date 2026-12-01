@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation, Navigate, useParams } from "
 import { AnimatePresence } from "framer-motion";
 import { Toaster } from "sonner";
 import { ThemeCtx, useLenis, useThemeState, useTheme, usePrefersReducedMotion } from "./lib/hooks";
+import { AdminAuthCtx } from "./lib/adminApi";
 import { Preloader, TrailLine, CookieNotice, ShardBurst } from "./components/fx";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -22,6 +23,8 @@ const Process = lazy(() => import("./pages/Process"));
 const Careers = lazy(() => import("./pages/Careers"));
 const Legal = lazy(() => import("./pages/Legal"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const AdminLogin = lazy(() => import("./pages/AdminLogin"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -107,6 +110,8 @@ const Shell = () => {
               <Route path="/careers" element={<Careers />} />
               <Route path="/privacy" element={<Legal />} />
               <Route path="/terms" element={<Legal />} />
+              <Route path="/admin/login" element={<AdminLogin />} />
+              <Route path="/admin" element={<AdminDashboard />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
@@ -121,6 +126,7 @@ const Shell = () => {
 
 export default function App() {
   const themeState = useThemeState();
+  const [adminToken, setAdminToken] = useState(null);
   useLenis();
   const reduced = usePrefersReducedMotion();
 
@@ -131,9 +137,11 @@ export default function App() {
   return (
     <ErrorBoundary>
       <ThemeCtx.Provider value={themeState}>
-        <BrowserRouter>
-          <Shell />
-        </BrowserRouter>
+        <AdminAuthCtx.Provider value={{ token: adminToken, setToken: setAdminToken, logout: () => setAdminToken(null) }}>
+          <BrowserRouter>
+            <Shell />
+          </BrowserRouter>
+        </AdminAuthCtx.Provider>
       </ThemeCtx.Provider>
     </ErrorBoundary>
   );

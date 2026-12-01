@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ShieldCheck, Clock, IndianRupee, FileSignature } from "lucide-react";
 import { Reveal, SectionHead, SpotlightCard, SplitLines } from "../components/fx";
+import SeoHead from "../components/SeoHead";
 import { PROCESS, ENGAGEMENT_MODELS } from "../data/content";
 
 /* Animated, scrubbable process timeline (shared five stations) */
@@ -106,7 +107,21 @@ const PROMISES = [
 
 const Process = () => (
   <main id="top" className="mx-auto max-w-7xl px-5 pb-24 pt-32 lg:px-8" data-testid="process-page">
+    <SeoHead
+      title="MVP Development Process & Engagement Models — Netran"
+      description="How Netran runs software projects from discovery and UI design to weekly MVP builds, production launch, and ongoing support."
+      path="/process"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://netran.in/" },
+          { "@type": "ListItem", position: 2, name: "Process", item: "https://netran.in/process" },
+        ],
+      }}
+    />
     <SectionHead
+      as="h1"
       eyebrow="process & engagement"
       lines={["How a project runs,", "start to support."]}
       desc="No mystery, no sliding-scale pricing, no vanishing acts. Here's exactly how we work, how we charge, and what we promise — before you ever sign anything."
