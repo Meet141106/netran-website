@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ImageOff } from "lucide-react";
 import { Reveal, SectionHead, Badge, TiltCard, SpotlightCard, SplitLines } from "../components/fx";
+import SeoHead from "../components/SeoHead";
 import { PRODUCTS } from "../data/content";
 import { usePrefersReducedMotion } from "../lib/hooks";
 
@@ -46,7 +47,21 @@ const Products = () => {
 
   return (
     <main id="top" className="mx-auto max-w-7xl px-5 pb-24 pt-32 lg:px-8" data-testid="products-page">
+      <SeoHead
+        title="Products & Prototypes — Netran Studio"
+        description="Explore AI products, mobile applications, client workflow software, and web experiments built by Netran Studio in Mumbai."
+        path="/products"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://netran.in/" },
+            { "@type": "ListItem", position: 2, name: "Products", item: "https://netran.in/products" },
+          ],
+        }}
+      />
       <SectionHead
+        as="h1"
         eyebrow="our products"
         lines={["Apps, games & SaaS,", "shipped by us."]}
         desc="Netran builds and engineers its own products, systems, and experiments — labelled with verified statuses and real implementation details."

@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Mail, Mountain, Waves, Compass, GraduationCap } from "lucide-react";
 import { Reveal, SectionHead, SplitLines, Badge, Magnetic } from "../components/fx";
+import SeoHead from "../components/SeoHead";
+import { EmailActions } from "../components/EmailActions";
 import { VALUES, SITE, FOUNDER } from "../data/content";
 
 const TIMELINE = [
@@ -12,9 +14,40 @@ const TIMELINE = [
 
 const About = () => (
   <main id="top" className="mx-auto max-w-7xl px-5 pb-24 pt-32 lg:px-8" data-testid="about-page">
+    <SeoHead
+      title="About Meet Patel & Netran Studio — Mumbai, India"
+      description="Meet Patel is the founder of Netran, a Mumbai software studio building AI products, web applications, and Flutter mobile apps."
+      path="/about"
+      jsonLd={[
+        {
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Meet Patel",
+          jobTitle: "Founder & Full-Stack Developer",
+          worksFor: { "@type": "Organization", name: "Netran", url: "https://netran.in/" },
+          alumniOf: [
+            "SVKM's Dwarkadas J. Sanghvi College of Engineering",
+            "SVKM's Shri Bhagubhai Mafatlal Polytechnic",
+          ],
+          sameAs: [
+            "https://github.com/Meet141106",
+            "https://www.linkedin.com/in/meetpatel14/",
+          ],
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://netran.in/" },
+            { "@type": "ListItem", position: 2, name: "About", item: "https://netran.in/about" },
+          ],
+        },
+      ]}
+    />
     {/* story */}
     <section>
       <SectionHead
+        as="h1"
         eyebrow="about the studio"
         lines={["A friend who builds.", "That's Meet."]}
         desc="Meet means friend — and that's the whole brand promise. Working with Netran should feel like teaming up with a talented friend who happens to ship excellent software."
@@ -161,9 +194,9 @@ const About = () => (
               <Magnetic>
                 <Link to="/contact" className="btn-primary inline-flex px-6 py-3.5 text-sm" data-testid="about-cta">Say hi — first call is free <ArrowRight size={14} /></Link>
               </Magnetic>
-              <a href={`mailto:${SITE.email}`} className="label-mono flex items-center gap-2 text-muted-foreground transition-colors hover:text-peri" data-testid="about-email">
-                <Mail size={13} /> {SITE.email}
-              </a>
+              <div data-testid="about-email">
+                <EmailActions testIdPrefix="about-email" />
+              </div>
             </div>
           </Reveal>
         </div>

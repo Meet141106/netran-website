@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { MapPin, Waves, Rocket, Compass, Mail, ArrowRight, GraduationCap } from "lucide-react";
 import { Reveal, SectionHead, SplitLines } from "../components/fx";
+import SeoHead from "../components/SeoHead";
+import { EmailActions } from "../components/EmailActions";
 import PitchForm from "../components/PitchForm";
 import { SITE } from "../data/content";
 
@@ -27,7 +29,21 @@ const HOW_IT_WORKS = [
 
 const Careers = () => (
   <main id="top" className="mx-auto max-w-7xl px-5 pb-24 pt-32 lg:px-8" data-testid="careers-page">
+    <SeoHead
+      title="Software & Design Internships in Mumbai — Netran"
+      description="Hands-on engineering and UI/UX design internships at Netran Studio in Mumbai, India."
+      path="/careers"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://netran.in/" },
+          { "@type": "ListItem", position: 2, name: "Internships", item: "https://netran.in/careers" },
+        ],
+      }}
+    />
     <SectionHead
+      as="h1"
       eyebrow="internships"
       lines={["Intern with a studio", "that ships."]}
       desc="Netran offers hands-on internships for student developers and designers who care about software craft. Work on real projects, learn the full stack, and ship code with your name on it."
@@ -114,9 +130,9 @@ const Careers = () => (
           </p>
           <div className="mt-8"><PitchForm /></div>
         </Reveal>
-        <p className="label-mono mt-6 flex items-center gap-2 text-[10px] text-muted-foreground">
-          <Mail size={12} className="text-peri" /> prefer email? {SITE.email}
-        </p>
+        <div className="mt-6">
+          <EmailActions prefix="prefer email?" compact testIdPrefix="careers-email" />
+        </div>
       </div>
     </section>
   </main>

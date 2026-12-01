@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Check, Copy, Clock, ShieldCheck, IndianRupee } from "lucide-react";
 import { toast } from "sonner";
 import { Reveal, SectionHead, Marquee, Magnetic, SplitLines } from "../fx";
+import { EmailActions, MAILTO_URL } from "../EmailActions";
 import { TECH_STACK, JOURNAL_POSTS, SITE } from "../../data/content";
 import { usePrefersReducedMotion } from "../../lib/hooks";
 
@@ -127,11 +128,13 @@ export const FinalCTA = () => {
               <Link to="/contact" data-testid="final-cta-quote-btn" className="btn-primary px-8 py-4 text-base">Get a quote</Link>
             </Magnetic>
             <Magnetic>
-              <button onClick={copy} data-testid="final-cta-copy-email-btn" className="btn-ghost px-6 py-4 text-base" data-cursor="copy">
-                {copied ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
-                {copied ? "Copied" : SITE.email}
-              </button>
+              <a href={MAILTO_URL} data-testid="final-cta-mailto-btn" className="btn-ghost px-6 py-4 text-base">
+                Or email directly
+              </a>
             </Magnetic>
+          </div>
+          <div className="mt-5">
+            <EmailActions centered compact testIdPrefix="final-cta-email" />
           </div>
         </Reveal>
         <Reveal delay={0.5}>

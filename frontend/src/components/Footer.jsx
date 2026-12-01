@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { Twitter, Instagram, Linkedin, Youtube, Facebook, Github, MapPin, Send, Check } from "lucide-react";
 import { Wordmark, ShardMark, Reveal } from "./fx";
+import { EmailActions } from "./EmailActions";
 import { SITE, SERVICES } from "../data/content";
 import { postNewsletter } from "../lib/api";
 
@@ -142,8 +143,8 @@ const Footer = () => {
 
         <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span data-testid="footer-legal">Netran, operated by Meet Patel, Mumbai. All rights reserved.</span>
-          <div className="flex gap-5">
-            <a href={`mailto:${SITE.email}`} className="transition-colors hover:text-peri" data-testid="footer-email">{SITE.email}</a>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <EmailActions compact showIcon={false} testIdPrefix="footer-email" />
             <Link to="/privacy" className="transition-colors hover:text-peri">Privacy</Link>
             <Link to="/terms" className="transition-colors hover:text-peri">Terms</Link>
           </div>

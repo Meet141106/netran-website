@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, ArrowRight, Clock, Package, Cpu } from "lucide-react";
 import { Reveal, SectionHead, SpotlightCard, SplitLines } from "../components/fx";
+import SeoHead from "../components/SeoHead";
 import { SERVICES } from "../data/content";
 
 const ServiceRow = ({ s, i }) => {
@@ -66,7 +67,31 @@ const ServiceRow = ({ s, i }) => {
 
 const Services = () => (
   <main id="top" className="mx-auto max-w-7xl px-5 pb-24 pt-32 lg:px-8" data-testid="services-page">
+    <SeoHead
+      title="Web, Mobile & AI Software Development Services — Netran"
+      description="Custom software, React & Next.js web apps, Flutter mobile apps, SaaS platforms, and AI automation engineered in Mumbai, India."
+      path="/services"
+      jsonLd={[
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Custom Software, Web, Mobile & AI Development",
+          provider: { "@type": "Organization", name: "Netran", url: "https://netran.in/" },
+          areaServed: ["Mumbai", "India", "Worldwide"],
+          description: "Full-stack web applications, Flutter mobile apps, custom SaaS, and AI workflow automation.",
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://netran.in/" },
+            { "@type": "ListItem", position: 2, name: "Services", item: "https://netran.in/services" },
+          ],
+        },
+      ]}
+    />
     <SectionHead
+      as="h1"
       eyebrow="work with us"
       lines={["A tech partner", "for everything."]}
       desc="Fourteen services under one roof — from a landing page to an LLM product to a security audit. Same hands, same standard, no outsourcing relay race."

@@ -1,11 +1,26 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal, SectionHead, Badge, TiltCard, SpotlightCard, SplitLines } from "../components/fx";
+import SeoHead from "../components/SeoHead";
 import { CASES } from "../data/content";
 
 const Work = () => (
   <main id="top" className="mx-auto max-w-7xl px-5 pb-16 pt-28 lg:px-8" data-testid="work-page">
+    <SeoHead
+      title="Case Studies & Custom CRM Work — Netran Studio"
+      description="Engineering case studies by Netran: Travel & Visa Operations CRM, CareerVerse AI recruitment portal, and Communica Flutter NGO platform."
+      path="/work"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://netran.in/" },
+          { "@type": "ListItem", position: 2, name: "Work", item: "https://netran.in/work" },
+        ],
+      }}
+    />
     <SectionHead
+      as="h1"
       eyebrow="case studies"
       lines={["How Netran runs", "a project."]}
       desc="Three real systems and builds, end to end — challenge, approach, and verified technical outcomes across client operations, AI tooling, and civic mobile software."

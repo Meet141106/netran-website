@@ -377,12 +377,12 @@ export const ShardBurst = () => {
 };
 
 /* ---------------- Section heading ---------------- */
-export const SectionHead = ({ eyebrow, title, lines, desc, className = "" }) => (
+export const SectionHead = ({ eyebrow, title, lines, desc, as = "h2", className = "" }) => (
   <div className={className}>
     {eyebrow && <Reveal><p className="eyebrow">{eyebrow}</p></Reveal>}
     <SplitLines
       lines={lines || [title]}
-      as="h2"
+      as={as}
       className="mt-4 max-w-3xl font-display text-3xl font-extrabold leading-[1.04] tracking-tightest sm:text-4xl lg:text-[2.75rem]"
       delay={0.08}
     />

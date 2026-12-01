@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, Check, Paperclip, X, CalendarClock, MapPin } from "lucide-react";
 import { Reveal, SectionHead, Magnetic, SplitLines } from "../components/fx";
+import SeoHead from "../components/SeoHead";
+import { EmailActions } from "../components/EmailActions";
 import { SERVICES, SITE } from "../data/content";
 import { postContact, postUpload } from "../lib/api";
 
@@ -38,14 +40,20 @@ const Success = () => (
       A reply lands in your inbox within 24 hours — usually much faster. Talk soon.
     </p>
     <div className="mt-8 flex flex-wrap justify-center gap-3">
-      <a href={`mailto:${SITE.email}`} data-testid="success-email-link" className="btn-ghost px-5 py-3 text-sm">Or email directly</a>
+      <EmailActions
+        primaryLabel="Or email directly"
+        primaryVariant="button"
+        showIcon={false}
+        centered
+        testIdPrefix="success-email"
+      />
     </div>
   </motion.div>
 );
 
 const Contact = () => {
   const [step, setStep] = useState(0);
-  const [data, setData] = useState({ service_type: "", budget: "", timeline: "", details: "", name: "", email: "", company: "", attachment: "" });
+  const [data, setData] = useState({ service_type: "", budget: "", timeline: "", details: "", name: "", email: "", company: "", attachment: "", attachment_id: "" });
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -101,7 +109,7 @@ const Contact = () => {
     setUploading(true);
     try {
       const res = await postUpload(file);
-      set("attachment", res.filename);
+      setData((d) => ({ ...d, attachment: res.filename, attachment_id: res.id || "" }));
       setFileName(file.name);
       toast.success("Attachment added.");
     } catch {
@@ -114,9 +122,23 @@ const Contact = () => {
 
   return (
     <main id="top" className="mx-auto max-w-7xl px-5 pb-24 pt-32 lg:px-8" data-testid="contact-page">
+      <SeoHead
+        title="Contact Netran Studio — Start a Web, Mobile or AI Project"
+        description="Start a project with Netran in Mumbai, India. Book a free 30-minute consultation or email contact@netran.in."
+        path="/contact"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://netran.in/" },
+            { "@type": "ListItem", position: 2, name: "Contact", item: "https://netran.in/contact" },
+          ],
+        }}
+      />
       <div className="grid gap-14 lg:grid-cols-[1fr_1.25fr]">
         <div>
           <SectionHead
+            as="h1"
             eyebrow="contact"
             lines={["Start the run."]}
             desc="Five quick questions — no logins, no cold-call maze. Everything goes straight to Meet."
@@ -135,9 +157,9 @@ const Contact = () => {
                 </div>
               </div>
             ))}
-            <a href={`mailto:${SITE.email}?subject=Project enquiry`} data-testid="contact-direct-email" className="label-mono block pt-2 text-muted-foreground transition-colors hover:text-peri">
-              prefer email? {SITE.email}
-            </a>
+            <div className="pt-2" data-testid="contact-direct-email">
+              <EmailActions prefix="prefer email?" testIdPrefix="contact-direct" />
+            </div>
           </div>
         </div>
 
@@ -220,7 +242,7 @@ const Contact = () => {
                             {fileName && (
                               <span className="label-mono flex items-center gap-2 text-[10px] text-muted-foreground" data-testid="contact-file-name">
                                 {fileName}
-                                <button type="button" aria-label="Remove attachment" onClick={() => { setFileName(""); set("attachment", ""); }} className="text-muted-foreground hover:text-red-400"><X size={12} /></button>
+                                <button type="button" aria-label="Remove attachment" onClick={() => { setFileName(""); setData((d) => ({ ...d, attachment: "", attachment_id: "" })); }} className="text-muted-foreground hover:text-red-400"><X size={12} /></button>
                               </span>
                             )}
                           </div>

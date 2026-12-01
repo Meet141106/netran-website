@@ -1,5 +1,6 @@
 import { useLocation } from "react-router-dom";
 import { Reveal, SectionHead } from "../components/fx";
+import SeoHead from "../components/SeoHead";
 import { SITE } from "../data/content";
 
 const OPERATOR = "Netran, operated by Meet Patel, Mumbai, India";
@@ -87,7 +88,17 @@ const Legal = () => {
 
   return (
     <main id="top" className="mx-auto max-w-3xl px-5 pb-24 pt-32 lg:px-8" data-testid="legal-page">
+      <SeoHead
+        title={`${title} — Netran Studio`}
+        description={
+          isPrivacy
+            ? "Privacy policy for Netran Studio (netran.in) covering enquiries, newsletter subscriptions, and data handling."
+            : "Terms of service for Netran Studio (netran.in), operated by Meet Patel in Mumbai, India."
+        }
+        path={isPrivacy ? "/privacy" : "/terms"}
+      />
       <SectionHead
+        as="h1"
         eyebrow="legal"
         lines={[title]}
         desc={`${UPDATED}. Written in plain language because legal pages shouldn't need a lawyer to read.`}
@@ -103,7 +114,12 @@ const Legal = () => {
         ))}
       </div>
       <Reveal className="mt-8">
-        <p className="label-mono text-[10px] text-muted-foreground">{OPERATOR} · {SITE.email}</p>
+        <p className="label-mono text-[10px] text-muted-foreground">
+          {OPERATOR} ·{" "}
+          <a href={`mailto:${SITE.email}?subject=Project%20Enquiry`} className="underline hover:text-peri">
+            {SITE.email}
+          </a>
+        </p>
       </Reveal>
     </main>
   );
