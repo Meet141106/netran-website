@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check, Clock, Cpu, Package } from "lucide-react"
 import { Reveal, SectionHead, SplitLines } from "../components/fx";
 import SeoHead from "../components/SeoHead";
 import NotFound from "./NotFound";
+import { trackServiceCtaClick } from "../utils/analytics";
 
 export const CORE_SERVICES = [
   {
@@ -311,7 +312,7 @@ const ServiceDetail = () => {
           </div>
 
           <div className="space-y-3 border-t border-border pt-5">
-            <Link to="/contact" className="btn-primary flex w-full items-center justify-center gap-2 px-5 py-3 text-sm">
+            <Link to="/contact" onClick={() => trackServiceCtaClick(service.slug)} className="btn-primary flex w-full items-center justify-center gap-2 px-5 py-3 text-sm">
               Start a project <ArrowRight size={14} />
             </Link>
             <Link to="/process" className="btn-ghost flex w-full items-center justify-center gap-2 px-5 py-2.5 text-xs">

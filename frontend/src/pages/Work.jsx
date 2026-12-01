@@ -4,20 +4,40 @@ import { Reveal, SectionHead, Badge, TiltCard, SpotlightCard, SplitLines } from 
 import SeoHead from "../components/SeoHead";
 import { CASES } from "../data/content";
 
+const CASE_SERVICE_LINKS = {
+  "operations-crm": { label: "Custom Software Development", to: "/services/custom-software-development" },
+  careerverse: { label: "AI Product Development", to: "/services/ai-product-development" },
+  communica: { label: "Mobile App Development", to: "/services/mobile-app-development" },
+};
+
 const Work = () => (
   <main id="top" className="mx-auto max-w-7xl px-5 pb-16 pt-28 lg:px-8" data-testid="work-page">
     <SeoHead
       title="Case Studies & Custom CRM Work — Netran Studio"
       description="Engineering case studies by Netran: Travel & Visa Operations CRM, CareerVerse AI recruitment portal, and Communica Flutter NGO platform."
       path="/work"
-      jsonLd={{
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://netran.in/" },
-          { "@type": "ListItem", position: 2, name: "Work", item: "https://netran.in/work" },
-        ],
-      }}
+      jsonLd={[
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Selected Work & Case Studies — Netran Studio",
+          url: "https://netran.in/work",
+          mainEntity: CASES.map((c) => ({
+            "@type": "CreativeWork",
+            name: c.name,
+            description: c.challenge,
+            url: `https://netran.in/products/${c.slug}`,
+          })),
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://netran.in/" },
+            { "@type": "ListItem", position: 2, name: "Work", item: "https://netran.in/work" },
+          ],
+        },
+      ]}
     />
     <SectionHead
       as="h1"
@@ -78,15 +98,25 @@ const Work = () => (
                     {c.imageLabel || "Concept preview"}
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {c.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="label-mono rounded-md border border-border px-2 py-1 text-[9px] text-muted-foreground"
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap gap-1.5">
+                    {c.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="label-mono rounded-md border border-border px-2 py-1 text-[9px] text-muted-foreground"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  {CASE_SERVICE_LINKS[c.slug] && (
+                    <Link
+                      to={CASE_SERVICE_LINKS[c.slug].to}
+                      className="label-mono inline-flex items-center gap-1 text-[10px] text-peri hover:underline"
                     >
-                      {t}
-                    </span>
-                  ))}
+                      {CASE_SERVICE_LINKS[c.slug].label} <ArrowUpRight size={11} />
+                    </Link>
+                  )}
                 </div>
               </div>
             </SpotlightCard>

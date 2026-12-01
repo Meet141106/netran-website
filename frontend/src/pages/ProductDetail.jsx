@@ -20,6 +20,8 @@ const MockUI = ({ p }) => (
     <img
       src={p.image}
       alt={`${p.name} — ${p.imageLabel || "Concept preview"}`}
+      fetchPriority="high"
+      decoding="async"
       className="h-full w-full object-cover"
     />
     <span className="label-mono absolute bottom-3 right-3 rounded-full border border-white/15 bg-ink/85 px-3 py-1 text-[10px] text-white/90 backdrop-blur-sm">
@@ -27,6 +29,25 @@ const MockUI = ({ p }) => (
     </span>
   </div>
 );
+
+const PRODUCT_SERVICE_LINKS = {
+  careerverse: [
+    { label: "AI Product Development", to: "/services/ai-product-development" },
+    { label: "Startup MVP Development", to: "/services/mvp-development" },
+  ],
+  communica: [
+    { label: "AI Product Development", to: "/services/ai-product-development" },
+    { label: "Mobile App Development", to: "/services/mobile-app-development" },
+  ],
+  "operations-crm": [
+    { label: "Custom Software Development", to: "/services/custom-software-development" },
+    { label: "AI Workflow Automation", to: "/services/ai-workflow-automation" },
+  ],
+  shardfall: [
+    { label: "Web App Development", to: "/services/web-development" },
+    { label: "Startup MVP Development", to: "/services/mvp-development" },
+  ],
+};
 
 /* ------- waitlist form (reused for coming-soon states) ------- */
 const WaitlistForm = ({ p }) => {
@@ -226,6 +247,28 @@ const ProductDetail = () => {
           ))}
         </div>
         <p className="label-mono mt-4 text-[10px] text-muted-foreground">phases, not dates — we promise shipped software, not calendar fiction</p>
+      </section>
+
+      {/* capabilities & cta */}
+      <section className="mt-16 rounded-3xl border border-border bg-surface p-7 sm:p-9">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div>
+            <p className="label-mono text-peri">build something similar</p>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              Interested in the engineering architecture behind {p.name}? Explore the capabilities that power it or scope a custom build with Netran Studio.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {(PRODUCT_SERVICE_LINKS[p.slug] || []).map((sl) => (
+                <Link key={sl.to} to={sl.to} className="btn-ghost px-4 py-2 text-xs">
+                  {sl.label} <ArrowRight size={12} />
+                </Link>
+              ))}
+            </div>
+          </div>
+          <Link to="/contact" className="btn-primary shrink-0 px-6 py-3 text-sm">
+            Start a project <ArrowRight size={14} />
+          </Link>
+        </div>
       </section>
 
       {/* prev/next */}

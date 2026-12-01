@@ -266,6 +266,18 @@ const ROUTES = [
     bullets: ["Contact: contact@netran.in"],
   },
   {
+    path: "/locations/mumbai",
+    title: "AI & Software Development Studio in Mumbai, India — Netran Studio",
+    description:
+      "Netran Studio is an engineering studio in Mumbai, India building AI products, custom software, web & mobile apps for Indian and global teams.",
+    h1: "Engineered in Mumbai. Built for global teams.",
+    lead: "Netran Studio operates from Mumbai, Maharashtra, India—serving startups and businesses across India, the US, UK, Europe, and MENA.",
+    bullets: [
+      "Mumbai engineering base · +91 8369201414 · contact@netran.in",
+      "Core services: AI Product Development, AI Workflow Automation, Custom Software, Web, Mobile & Startup MVPs",
+    ],
+  },
+  {
     path: "/privacy",
     title: "Privacy Policy — Netran Studio",
     description: "Privacy policy for Netran Studio (https://netran.in).",
@@ -360,6 +372,7 @@ function renderStaticBody(route) {
     ["Process", "/process"],
     ["About", "/about"],
     ["Blog", "/blog"],
+    ["Mumbai", "/locations/mumbai"],
     ["Contact", "/contact"],
   ]
     .map(([label, href]) => `<a href="${href}">${esc(label)}</a>`)

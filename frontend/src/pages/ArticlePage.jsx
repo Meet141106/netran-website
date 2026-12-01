@@ -83,7 +83,7 @@ const ArticlePage = () => {
             description: post.excerpt,
             datePublished: post.date,
             author: { "@type": "Person", name: FOUNDER.name },
-            publisher: { "@type": "Organization", name: "Netran", url: "https://netran.in/" },
+            publisher: { "@type": "Organization", name: "Netran Studio", url: "https://netran.in/" },
             mainEntityOfPage: `https://netran.in/blog/${post.slug}`,
           },
           {
@@ -163,6 +163,20 @@ const ArticlePage = () => {
                 <button onClick={() => shareTo("twitter")} data-testid="share-x" aria-label="Share on X" className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-peri hover:text-peri"><Twitter size={14} /></button>
                 <button onClick={() => shareTo("linkedin")} data-testid="share-linkedin" aria-label="Share on LinkedIn" className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-peri hover:text-peri"><Linkedin size={14} /></button>
                 <button onClick={copyLink} data-testid="share-copy" aria-label="Copy link" className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-peri hover:text-peri">{copied ? <Check size={14} className="text-emerald-400" /> : <Link2 size={14} />}</button>
+              </div>
+            </div>
+
+            {/* contextual internal links + CTA */}
+            <div className="mt-12 rounded-3xl border border-border bg-surface p-7 sm:p-8" data-testid="article-build-cta">
+              <p className="label-mono text-peri">build with netran studio</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Turning ideas into production software? Explore our core capabilities or book a free 30-minute consultation.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Link to="/services/mvp-development" className="btn-ghost px-4 py-2 text-xs">Startup MVP Development →</Link>
+                <Link to="/services/ai-product-development" className="btn-ghost px-4 py-2 text-xs">AI Product Development →</Link>
+                <Link to="/products/careerverse" className="btn-ghost px-4 py-2 text-xs">CareerVerse →</Link>
+                <Link to="/contact" className="btn-primary px-5 py-2 text-xs">Start a project →</Link>
               </div>
             </div>
 

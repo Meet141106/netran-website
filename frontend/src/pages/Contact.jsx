@@ -7,6 +7,7 @@ import SeoHead from "../components/SeoHead";
 import { EmailActions } from "../components/EmailActions";
 import { SERVICES, SITE } from "../data/content";
 import { postContact, postUpload } from "../lib/api";
+import { trackContactSubmit, trackPhoneClick } from "../utils/analytics";
 
 const STEPS = ["What", "Budget", "Timeline", "Details", "You"];
 const BUDGETS = ["Under ₹50k", "₹50k – ₹2L", "₹2L – ₹8L", "₹8L+", "Not sure yet"];
@@ -93,6 +94,7 @@ const Contact = () => {
     setSending(true);
     try {
       await postContact(data);
+      trackContactSubmit();
       setSent(true);
     } catch {
       toast.error("The send hit a rapid. Try again — or email us directly.");
@@ -161,7 +163,7 @@ const Contact = () => {
               <EmailActions prefix="prefer email?" testIdPrefix="contact-direct" />
               <p className="text-xs text-muted-foreground">
                 Phone / WhatsApp:{" "}
-                <a href={SITE.telHref} className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-peri hover:decoration-peri">
+                <a href={SITE.telHref} onClick={trackPhoneClick} className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-peri hover:decoration-peri">
                   {SITE.phone}
                 </a>
               </p>

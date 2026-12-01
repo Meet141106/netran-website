@@ -31,6 +31,7 @@ const staticRoutes = [
   { path: "/blog", priority: "0.8", changefreq: "weekly" },
   { path: "/contact", priority: "0.8", changefreq: "monthly" },
   { path: "/careers", priority: "0.6", changefreq: "monthly" },
+  { path: "/locations/mumbai", priority: "0.8", changefreq: "monthly" },
   { path: "/privacy", priority: "0.3", changefreq: "yearly" },
   { path: "/terms", priority: "0.3", changefreq: "yearly" },
 ];

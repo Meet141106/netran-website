@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, Copy, ExternalLink, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { SITE } from "../data/content";
+import { trackEmailClick } from "../utils/analytics";
 
 export const MAILTO_URL = `mailto:${SITE.email}?subject=Project%20Enquiry`;
 export const GMAIL_COMPOSE_URL =
@@ -37,6 +38,7 @@ export const EmailActions = ({
     >
       <a
         href={MAILTO_URL}
+        onClick={trackEmailClick}
         data-testid={`${testIdPrefix}-mailto-link`}
         aria-label={`Email ${SITE.email} with subject Project Enquiry`}
         className={
