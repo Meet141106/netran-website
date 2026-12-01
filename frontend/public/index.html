@@ -32,7 +32,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://netran.in/" />
     <meta property="og:image" content="https://netran.in/assets/netran-app-icon.png" />
-    <meta property="og:site_name" content="Netran" />
+    <meta property="og:site_name" content="Netran Studio" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Netran Studio — AI Products &amp; Software Development from India" />
     <meta name="twitter:description" content="AI products, custom web &amp; mobile apps, SaaS, and workflow automation engineered in Mumbai, India." />
@@ -43,17 +43,35 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Netran",
-        "url": "https://netran.in",
-        "logo": "https://netran.in/favicon-192x192.png",
-        "slogan": "Building AI products from India.",
-        "location": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN" } },
-        "founder": { "@type": "Person", "name": "Meet Patel" },
-        "email": "contact@netran.in"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://netran.in/#website",
+            "url": "https://netran.in/",
+            "name": "Netran Studio",
+            "alternateName": "Netran",
+            "publisher": { "@id": "https://netran.in/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://netran.in/#organization",
+            "name": "Netran Studio",
+            "alternateName": "Netran",
+            "url": "https://netran.in/",
+            "logo": "https://netran.in/favicon-192x192.png",
+            "slogan": "Building AI products from India.",
+            "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN" },
+            "founder": { "@type": "Person", "name": "Meet Patel" },
+            "email": "contact@netran.in",
+            "sameAs": [
+              "https://github.com/Meet141106",
+              "https://www.linkedin.com/in/meetpatel14/"
+            ]
+          }
+        ]
       }
     </script>
-    <title>Netran — Building AI products from India.</title>
+    <title>Netran Studio — AI Products, Web &amp; Mobile Software Development</title>
   </head>
   <body>
     <noscript>You need JavaScript to run this site. Email us instead: contact@netran.in</noscript>

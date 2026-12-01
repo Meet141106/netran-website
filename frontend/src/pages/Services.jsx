@@ -5,6 +5,7 @@ import { ChevronDown, ArrowRight, Clock, Package, Cpu } from "lucide-react";
 import { Reveal, SectionHead, SpotlightCard, SplitLines } from "../components/fx";
 import SeoHead from "../components/SeoHead";
 import { SERVICES } from "../data/content";
+import { CORE_SERVICES } from "./ServiceDetail";
 
 const ServiceRow = ({ s, i }) => {
   const [open, setOpen] = useState(i < 2);
@@ -96,6 +97,18 @@ const Services = () => (
       lines={["A tech partner", "for everything."]}
       desc="Fourteen services under one roof — from a landing page to an LLM product to a security audit. Same hands, same standard, no outsourcing relay race."
     />
+
+    <div className="mt-10 flex flex-wrap gap-2" aria-label="Core service pages">
+      {CORE_SERVICES.map((cs) => (
+        <Link
+          key={cs.slug}
+          to={`/services/${cs.slug}`}
+          className="rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:border-peri/60 hover:text-peri"
+        >
+          {cs.title} →
+        </Link>
+      ))}
+    </div>
 
     <div className="mt-14 space-y-4">
       {SERVICES.map((s, i) => <ServiceRow key={s.slug} s={s} i={i} />)}

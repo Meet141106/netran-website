@@ -27,7 +27,7 @@ export const Wordmark = ({ size = 22, onClick, testid = "nav-logo-link" }) => {
       aria-label="netran home"
     >
       {theme === "light" ? (
-        <img src={SITE.assets.wordmark} alt="netran" style={{ height: size + 10 }} className="block" />
+        <img src={SITE.assets.wordmark} alt="Netran Studio" width={104} height={size + 10} decoding="async" style={{ height: size + 10, width: "auto" }} className="block" />
       ) : (
         <>
           <motion.span whileHover={{ rotate: -8, scale: 1.06 }} data-magnetic className="block">
