@@ -29,7 +29,7 @@ for (const routePath of sitemapPaths) {
   const htmlPath =
     routePath === "/"
       ? path.join(buildDir, "index.html")
-      : path.join(buildDir, routePath.slice(1), "index.html");
+      : path.join(buildDir, `${routePath.slice(1)}.html`);
 
   if (!fs.existsSync(htmlPath)) {
     failures.push(`Missing prerendered HTML for ${routePath} at ${htmlPath}`);

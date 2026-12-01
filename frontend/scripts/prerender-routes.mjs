@@ -427,9 +427,9 @@ for (const route of ROUTES) {
   if (route.path === "/") {
     fs.writeFileSync(baseHtmlPath, html, "utf8");
   } else {
-    const outDir = path.join(buildDir, route.path.slice(1));
-    fs.mkdirSync(outDir, { recursive: true });
-    fs.writeFileSync(path.join(outDir, "index.html"), html, "utf8");
+    const outFile = path.join(buildDir, `${route.path.slice(1)}.html`);
+    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    fs.writeFileSync(outFile, html, "utf8");
   }
 }
 
@@ -439,9 +439,9 @@ for (const adminPath of ["admin", "admin/login"]) {
     .replace(/<title>[^<]*<\/title>/, "<title>Admin — Netran Studio</title>")
     .replace(/<meta name="robots" content="[^"]*"\s*\/>/, '<meta name="robots" content="noindex, nofollow" />')
     .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, "");
-  const adminDir = path.join(buildDir, adminPath);
-  fs.mkdirSync(adminDir, { recursive: true });
-  fs.writeFileSync(path.join(adminDir, "index.html"), adminHtml, "utf8");
+  const outFile = path.join(buildDir, `${adminPath}.html`);
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  fs.writeFileSync(outFile, adminHtml, "utf8");
 }
 
 // Generate real 404.html with noindex for Cloudflare Pages so unknown URLs return HTTP 404
